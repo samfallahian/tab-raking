@@ -1,0 +1,113 @@
+metadata_version: 1
+
+dataset:
+  name: magic_gamma
+  version: "1.0"
+  description: >-
+    Monte Carlo simulated air-shower images from the MAGIC Cherenkov gamma telescope.
+    One row is one recorded shower, described by ten Hillas parameters of its image
+    ellipse; the label separates gamma signal from hadron background.
+  source: https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope
+  license: CC BY 4.0
+  citation: >-
+    Bock, R. (2004). MAGIC Gamma Telescope. UCI Machine Learning Repository.
+  notes: >-
+    The ten Hillas measurements are published to four decimal places.
+
+csv:
+  header: true
+  delimiter: ","
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  strip_whitespace: true
+  null_values: []
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: "."
+
+columns:
+  - name: Flength
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+
+  - name: Fwidth
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+
+  - name: Fsize
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+
+  - name: Fconc
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+      upper: 1
+
+  - name: Fconc1
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+      upper: 1
+
+  - name: Fasym
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+
+  - name: Fm3long
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+
+  - name: Fm3trans
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+
+  - name: Falpha
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+      upper: 90
+
+  - name: Fdist
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+
+  - name: Class
+    role: target
+    type: boolean
+    nullable: false
+    categories: [g, h]
+
+constraints: []

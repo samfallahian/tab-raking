@@ -1,0 +1,154 @@
+metadata_version: 1
+
+dataset:
+  name: claims
+  version: "2.0"
+  description: >-
+    Residential property insurance claims in Colorado and Texas, one row per
+    claim (2,790 rows and 10 columns in the supplied CSV). Loss amounts include
+    zero-valued claims. Loss dates are stored as YYYY-MM-DD values. Catastrophe
+    dates remain M/D/YY strings and describe events rather than claim loss dates.
+  grain: one row per claim
+
+csv:
+  header: true
+  delimiter: ","
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  skipinitialspace: false
+  strip_whitespace: true
+  null_values: [""]
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: "."
+
+# Blank cells are treated as unknown; the file does not distinguish why a
+# value is absent.
+columns:
+  - name: state
+    role: feature
+    type: categorical
+    nullable: false
+    categories: [CO, TX]
+
+  - name: zipcode
+    role: feature
+    type: categorical # postal code, not a numeric measurement
+    nullable: false
+
+  - name: roof_type
+    role: feature
+    type: categorical
+    nullable: true
+    categories:
+      - Asphalt / Fiberglass
+      - Built-up Tar and Gravel
+      - Clay Tile
+      - Concrete Tile
+      - Laminate / Architectural
+      - Metal
+      - Other
+      - Slate
+      - Wood Shingle / Shake
+
+  - name: year_built
+    role: feature
+    type: count
+    nullable: true
+    bounds:
+      lower: 1882
+      upper: 2024
+
+  - name: roof_age
+    role: feature
+    type: count
+    nullable: true
+    bounds:
+      lower: 0
+      upper: 66
+
+  - name: loss_amount
+    role: target
+    type: continuous
+    nullable: false
+    decimal_places: 2
+    bounds:
+      lower: 0
+
+  - name: loss_date
+    role: feature
+    type: date
+    nullable: true
+    format: "%Y-%m-%d"
+
+  - name: roof_damage_actions
+    role: feature
+    type: categorical
+    nullable: true
+    categories:
+      - Roof Repair
+      - Roof Replace
+      - "Roof Repair|Roof Replace"
+
+  - name: catastrophe_event
+    role: feature
+    type: categorical
+    nullable: true
+
+  - name: catastrophe_date
+    role: feature
+    type: categorical # source text is M/D/YY, not a full-year native date
+    nullable: true
+
+constraints:
+  - name: zipcode_matches_state
+    type: derived_mapping
+    severity: hard
+    source: zipcode
+    target: state
+    mapping: {
+      "79363": "TX", "79366": "TX", "79367": "TX", "79382": "TX", "79402": "TX", "79403": "TX", "79407": "TX",
+      "79412": "TX", "79413": "TX", "79414": "TX", "79415": "TX", "79416": "TX", "79423": "TX", "79424": "TX",
+      "80003": "CO", "80004": "CO", "80005": "CO", "80007": "CO", "80010": "CO", "80011": "CO", "80012": "CO", "80013": "CO",
+      "80014": "CO", "80015": "CO", "80016": "CO", "80017": "CO", "80018": "CO", "80019": "CO", "80020": "CO", "80021": "CO",
+      "80022": "CO", "80023": "CO", "80026": "CO", "80027": "CO", "80031": "CO", "80033": "CO", "80102": "CO", "80103": "CO",
+      "80104": "CO", "80106": "CO", "80107": "CO", "80108": "CO", "80109": "CO", "80111": "CO", "80112": "CO", "80113": "CO",
+      "80116": "CO", "80117": "CO", "80118": "CO", "80120": "CO", "80121": "CO", "80122": "CO", "80123": "CO", "80124": "CO",
+      "80125": "CO", "80126": "CO", "80127": "CO", "80128": "CO", "80129": "CO", "80130": "CO", "80131": "CO", "80132": "CO",
+      "80134": "CO", "80135": "CO", "80136": "CO", "80137": "CO", "80138": "CO", "80204": "CO", "80205": "CO", "80206": "CO",
+      "80207": "CO", "80209": "CO", "80210": "CO", "80211": "CO", "80212": "CO", "80214": "CO", "80216": "CO", "80218": "CO",
+      "80219": "CO", "80220": "CO", "80221": "CO", "80222": "CO", "80223": "CO", "80224": "CO", "80226": "CO", "80227": "CO",
+      "80228": "CO", "80229": "CO", "80230": "CO", "80231": "CO", "80232": "CO", "80233": "CO", "80234": "CO", "80235": "CO",
+      "80236": "CO", "80237": "CO", "80238": "CO", "80239": "CO", "80241": "CO", "80246": "CO", "80247": "CO", "80249": "CO",
+      "80260": "CO", "80301": "CO", "80302": "CO", "80303": "CO", "80304": "CO", "80305": "CO", "80401": "CO", "80403": "CO",
+      "80433": "CO", "80439": "CO", "80453": "CO", "80454": "CO", "80457": "CO", "80465": "CO", "80466": "CO", "80470": "CO",
+      "80501": "CO", "80503": "CO", "80504": "CO", "80513": "CO", "80514": "CO", "80516": "CO", "80517": "CO", "80520": "CO",
+      "80521": "CO", "80524": "CO", "80525": "CO", "80526": "CO", "80528": "CO", "80530": "CO", "80534": "CO", "80535": "CO",
+      "80537": "CO", "80538": "CO", "80542": "CO", "80543": "CO", "80544": "CO", "80547": "CO", "80549": "CO", "80550": "CO",
+      "80601": "CO", "80602": "CO", "80603": "CO", "80614": "CO", "80621": "CO", "80631": "CO", "80634": "CO", "80640": "CO",
+      "80643": "CO", "80644": "CO", "80651": "CO", "80701": "CO", "80705": "CO", "80720": "CO", "80723": "CO", "80751": "CO",
+      "80758": "CO", "80808": "CO", "80813": "CO", "80817": "CO", "80827": "CO", "80831": "CO", "80835": "CO", "80860": "CO",
+      "80903": "CO", "80904": "CO", "80905": "CO", "80906": "CO", "80907": "CO", "80908": "CO", "80909": "CO", "80910": "CO",
+      "80911": "CO", "80915": "CO", "80916": "CO", "80917": "CO", "80918": "CO", "80919": "CO", "80920": "CO", "80921": "CO",
+      "80922": "CO", "80923": "CO", "80924": "CO", "80925": "CO", "80927": "CO", "81001": "CO", "81004": "CO", "81005": "CO",
+      "81006": "CO", "81007": "CO", "81008": "CO", "81025": "CO", "81050": "CO", "81054": "CO", "81077": "CO", "81082": "CO",
+      "81212": "CO", "81301": "CO", "81303": "CO", "81501": "CO", "81503": "CO", "81507": "CO"
+    }
+
+  - name: catastrophe_date_matches_event
+    type: derived_mapping
+    severity: hard
+    source: catastrophe_event
+    target: catastrophe_date
+    mapping: {
+      "CAT 22027 (Flooding, Hail, Wind, Tornadoes)": "4/21/22", "CAT 22042 (Flooding, Hail, Tornadoes, Wind)": "6/4/22", "CAT 22050 (Flooding, Hail, Tornadoes, Wind)": "7/26/22",
+      "CAT 23042 (Flooding, Hail, Tornadoes, Wind)": "5/9/23", "CAT 23044 (Flooding, Hail, Tornadoes, Wind)": "5/22/23", "CAT 23047 (Flooding, Hail, Tornadoes, Wind)": "6/5/23",
+      "CAT 23048 (Flooding, Hail, Tornadoes, Wind)": "6/9/23", "CAT 23051 (Flooding, Hail, Tornadoes, Wind)": "6/21/23", "CAT 23052 (Flooding, Hail, Tornadoes, Wind)": "6/28/23",
+      "CAT 23053 (Flooding, Hail, Tornadoes, Wind)": "7/3/23", "CAT 23055 (Flooding, Hail, Tornadoes, Wind)": "7/9/23", "CAT 23058 (Flooding, Hail, Tornadoes, Wind)": "7/19/23",
+      "CAT 23061 (Flooding, Hail, Tornadoes, Wind)": "8/4/23", "CAT 24027 (Flooding, Freezing, Ice, Snow, Wind)": "3/11/24", "CAT 24031 (Flooding, Hail, Tornadoes, Wind)": "4/6/24",
+      "CAT 24036 (Flooding, Hail, Tornadoes, Wind)": "4/25/24", "CAT 24039 (Flooding, hail, Tornadoes, Wind)": "5/6/24", "CAT 24042 (Flooding, Hail, Tornadoes, Wind)": "5/17/24",
+      "CAT 24045 (Flooding, Hail, Tornadoes, Wind)": "5/27/24", "CAT 24046 (Flooding, Hail, Tornadoes, Wind)": "5/30/24", "CAT 24049 (Flooding, Hail, Tornadoes, Wind)": "6/9/24",
+      "CAT 24055 (Flooding, Hail, Tornadoes, Wind)": "6/19/24", "CAT 24060 (Flooding, Hail, Tornadoes, Wind)": "7/6/24", "CAT 24063 (Flooding, Hail, Wind)": "7/19/24",
+      "CAT 24072 (Flooding, Hail, Tornadoes, Wind)": "8/12/24", "PCS 04325": "6/5/25"
+    }

@@ -1,0 +1,8 @@
+seed: 17
+data:
+  csv_path: ../data/online_shoppers_intention.csv
+  metadata_path: ../metadata/online_shoppers.yaml
+  test_fraction: 0.1
+  reserve_fraction: 0.1
+# Revenue is drawn first. Duration and page value zeros have separate mass.
+raking: {}

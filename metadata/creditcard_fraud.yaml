@@ -1,0 +1,190 @@
+metadata_version: 1
+
+dataset:
+  name: creditcard_fraud
+  version: "1.0"
+  description: >-
+    Card-present transactions from European cardholders over two days in September
+    2013. One row is one transaction; the label marks the 492 confirmed frauds.
+  source: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+  license: Open Database License (ODbL) v1.0
+  citation: >-
+    Dal Pozzolo, A., Caelen, O., Johnson, R. A. and Bontempi, G. (2015). Calibrating
+    Probability with Undersampling for Unbalanced Classification. IEEE Symposium
+    Series on Computational Intelligence.
+  notes: >-
+    The source contains 492 frauds in 284,807 transactions. Time is excluded
+    because it encodes elapsed time from the first transaction. V1–V28 are
+    anonymized principal components.
+
+csv:
+  header: true
+  delimiter: ","
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  strip_whitespace: true
+  null_values: []
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: "."
+
+columns:
+  - name: Time
+    role: ignore
+
+  - name: V1
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V2
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V3
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V4
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V5
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V6
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V7
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V8
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V9
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V10
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V11
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V12
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V13
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V14
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V15
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V16
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V17
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V18
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V19
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V20
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V21
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V22
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V23
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V24
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V25
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V26
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V27
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: V28
+    role: feature
+    type: continuous
+    nullable: false
+
+  - name: Amount
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 2
+    bounds:
+      lower: 0
+
+  - name: Class
+    role: target
+    type: boolean
+    nullable: false
+    categories: ["0", "1"]
+
+constraints: []

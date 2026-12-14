@@ -1,0 +1,4 @@
+seed: 17
+data:
+  csv_path: stations.csv
+  metadata_path: stations.metadata.yaml

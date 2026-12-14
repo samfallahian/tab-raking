@@ -1,0 +1,8 @@
+seed: 17
+data:
+  csv_path: ../data/creditcard_fraud_detection.csv
+  metadata_path: ../metadata/creditcard_fraud.yaml
+  test_fraction: 0.1
+  reserve_fraction: 0.1
+# Draw the rare Class label first. Time is excluded by metadata.
+raking: {}

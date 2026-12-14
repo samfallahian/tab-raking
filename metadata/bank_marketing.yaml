@@ -1,0 +1,164 @@
+metadata_version: 1
+
+dataset:
+  name: bank_marketing
+  version: "1.0"
+  description: >-
+    Portuguese retail-bank direct marketing calls. One row is one client contacted in
+    one campaign, with the subscription outcome as the label.
+  source: https://archive.ics.uci.edu/dataset/222/bank+marketing
+  license: CC BY 4.0
+  citation: >-
+    Moro, S., Rita, P. and Cortez, P. (2014). Bank Marketing. UCI Machine Learning
+    Repository.
+  notes: >-
+    This recipe expects the 11,162-row redistribution. Unknown job, education,
+    and contact values represent non-response. Prior campaign details use
+    source-specific missing-value codes.
+
+csv:
+  header: true
+  delimiter: ","
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  strip_whitespace: true
+  null_values: []
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: "."
+
+columns:
+  - name: age
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 18
+      upper: 120
+
+  - name: job
+    role: feature
+    type: categorical
+    nullable: true
+    missing_values: ["unknown"]
+
+  - name: marital
+    role: feature
+    type: categorical
+    nullable: false
+    categories: [divorced, married, single]
+
+  - name: education
+    role: feature
+    type: ordinal
+    nullable: true
+    missing_values: ["unknown"]
+    categories: [primary, secondary, tertiary]
+
+  - name: default
+    role: feature
+    type: boolean
+    nullable: false
+    categories: ["no", "yes"]
+
+  - name: balance
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 0
+
+  - name: housing
+    role: feature
+    type: boolean
+    nullable: false
+    categories: ["no", "yes"]
+
+  - name: loan
+    role: feature
+    type: boolean
+    nullable: false
+    categories: ["no", "yes"]
+
+  - name: contact
+    role: feature
+    type: categorical
+    nullable: true
+    missing_values: ["unknown"]
+    categories: [cellular, telephone]
+
+  - name: day
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 1
+      upper: 31
+
+  - name: month
+    role: feature
+    type: ordinal
+    nullable: false
+    categories: [jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec]
+
+  # Call duration is available only after the call has ended.
+  - name: duration
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: campaign
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 1
+
+  # A value of -1 represents no prior contact.
+  - name: pdays
+    role: feature
+    type: count
+    nullable: true
+    missing_values: ["-1"]
+    bounds:
+      lower: 0
+
+  - name: previous
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: poutcome
+    role: feature
+    type: categorical
+    nullable: true
+    missing_values: ["unknown"]
+    categories: [failure, other, success]
+
+  - name: deposit
+    role: target
+    type: boolean
+    nullable: false
+    categories: ["no", "yes"]
+
+constraints:
+  - name: no_previous_campaign_has_no_pdays
+    type: conditional_missing
+    severity: hard
+    exclusive: true
+    if:
+      column: previous
+      equals: 0
+    target: pdays
+
+  - name: no_previous_campaign_has_no_outcome
+    type: conditional_missing
+    severity: hard
+    if:
+      column: previous
+      equals: 0
+    target: poutcome

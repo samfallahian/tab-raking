@@ -1,0 +1,112 @@
+metadata_version: 1
+
+dataset:
+  name: california_housing
+  version: "1.0"
+  description: >-
+    1990 U.S. Census records aggregated by California block group.
+  source: https://www.dcc.fc.up.pt/~ltorgo/Regression/cal_housing.html
+  license: Public domain (derived from the 1990 U.S. Census)
+  citation: >-
+    Pace, R. K. and Barry, R. (1997). Sparse Spatial Autoregressions.
+    Statistics and Probability Letters 33 (3), 291-297.
+  notes: >-
+    The table has 207 missing bedroom totals. Housing age is capped at 52 and
+    median house value at 500001.
+
+csv:
+  header: true
+  delimiter: ","
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  strip_whitespace: true
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: "."
+
+columns:
+  - name: longitude
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 2
+    bounds:
+      lower: -125
+      upper: -114
+
+  - name: latitude
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 2
+    bounds:
+      lower: 32
+      upper: 42.5
+
+  - name: housing_median_age
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 1
+      upper: 52
+
+  - name: total_rooms
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: total_bedrooms
+    role: feature
+    type: count
+    nullable: true
+    bounds:
+      lower: 0
+
+  - name: population
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: households
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: median_income
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 4
+    bounds:
+      lower: 0
+      upper: 15.0001
+
+  - name: median_house_value
+    role: target
+    type: continuous
+    nullable: false
+    decimal_places: 0
+    bounds:
+      lower: 0
+      upper: 500001
+
+  - name: ocean_proximity
+    role: feature
+    type: categorical
+    nullable: false
+    categories:
+      - "<1H OCEAN"
+      - INLAND
+      - ISLAND
+      - NEAR BAY
+      - NEAR OCEAN
+
+constraints: []

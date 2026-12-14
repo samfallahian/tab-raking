@@ -1,0 +1,8 @@
+seed: 17
+data:
+  csv_path: ../data/california_housing.csv
+  metadata_path: ../metadata/california_housing.yaml
+  test_fraction: 0.1
+  reserve_fraction: 0.1
+# The numeric target median_house_value follows the predictors.
+raking: {}

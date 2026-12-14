@@ -1,0 +1,8 @@
+seed: 17
+data:
+  csv_path: ../data/bank.csv
+  metadata_path: ../metadata/bank_marketing.yaml
+  test_fraction: 0.1
+  reserve_fraction: 0.1
+# Metadata requires previous before pdays and poutcome.
+raking: {}

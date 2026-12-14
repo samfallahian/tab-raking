@@ -1,0 +1,8 @@
+seed: 17
+data:
+  csv_path: ../data/adults.csv
+  metadata_path: ../metadata/adult.yaml
+  test_fraction: 0.1
+  reserve_fraction: 0.1
+# Metadata maps education to education-num and controls missing occupation.
+raking: {}

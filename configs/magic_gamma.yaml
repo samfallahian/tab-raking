@@ -1,0 +1,8 @@
+seed: 17
+data:
+  csv_path: ../data/MAGIC_Gamma_Telescope.csv
+  metadata_path: ../metadata/magic_gamma.yaml
+  test_fraction: 0.1
+  reserve_fraction: 0.1
+# Class is drawn before the ten continuous telescope measurements.
+raking: {}

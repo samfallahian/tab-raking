@@ -1,0 +1,168 @@
+metadata_version: 1
+
+dataset:
+  name: adult
+  version: "1.0"
+  description: Census records with a binary income label.
+  source: https://archive.ics.uci.edu/dataset/2/adult
+  license: CC BY 4.0
+  citation: Becker, B. and Kohavi, R. (1996). Adult. UCI Machine Learning Repository.
+
+csv:
+  header: true
+  delimiter: ","
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  skipinitialspace: true
+  strip_whitespace: true
+  null_values:
+    - "?"
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: "."
+
+columns:
+  - name: age
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 17
+      upper: 100
+
+  - name: workclass
+    role: feature
+    type: categorical
+    nullable: true
+
+  - name: fnlwgt
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 0
+    bounds:
+      lower: 1
+
+  - name: education
+    role: feature
+    type: ordinal
+    nullable: false
+    categories:
+      - Preschool
+      - 1st-4th
+      - 5th-6th
+      - 7th-8th
+      - 9th
+      - 10th
+      - 11th
+      - 12th
+      - HS-grad
+      - Some-college
+      - Assoc-voc
+      - Assoc-acdm
+      - Bachelors
+      - Masters
+      - Prof-school
+      - Doctorate
+
+  - name: education-num
+    role: derived
+    type: count
+    nullable: false
+    bounds:
+      lower: 1
+      upper: 16
+
+  - name: marital-status
+    role: feature
+    type: categorical
+    nullable: false
+
+  - name: occupation
+    role: feature
+    type: categorical
+    nullable: true
+
+  - name: relationship
+    role: feature
+    type: categorical
+    nullable: false
+
+  - name: race
+    role: feature
+    type: categorical
+    nullable: false
+
+  - name: sex
+    role: feature
+    type: boolean
+    nullable: false
+    categories: [Female, Male]
+
+  - name: capital-gain
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 0
+    bounds:
+      lower: 0
+
+  - name: capital-loss
+    role: feature
+    type: continuous
+    nullable: false
+    decimal_places: 0
+    bounds:
+      lower: 0
+
+  - name: hours-per-week
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 1
+      upper: 99
+
+  - name: native-country
+    role: feature
+    type: categorical
+    nullable: true
+
+  - name: income
+    role: target
+    type: categorical
+    nullable: false
+    categories: ["<=50K", ">50K"]
+
+constraints:
+  - name: education_matches_education_num
+    type: derived_mapping
+    severity: hard
+    source: education
+    target: education-num
+    mapping:
+      Preschool: 1
+      1st-4th: 2
+      5th-6th: 3
+      7th-8th: 4
+      9th: 5
+      10th: 6
+      11th: 7
+      12th: 8
+      HS-grad: 9
+      Some-college: 10
+      Assoc-voc: 11
+      Assoc-acdm: 12
+      Bachelors: 13
+      Masters: 14
+      Prof-school: 15
+      Doctorate: 16
+
+  - name: never_worked_has_no_occupation
+    type: conditional_missing
+    severity: hard
+    if:
+      column: workclass
+      equals: Never-worked
+    target: occupation

@@ -1,0 +1,156 @@
+metadata_version: 1
+
+dataset:
+  name: online_shoppers
+  version: "1.0"
+  description: >-
+    Clickstream session summaries from an e-commerce site over one year. One row is
+    one visitor session; the label is whether the session ended in a purchase.
+  source: https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset
+  license: CC BY 4.0
+  citation: >-
+    Sakar, C. and Kastro, Y. (2018). Online Shoppers Purchasing Intention Dataset.
+    UCI Machine Learning Repository. https://doi.org/10.24432/C5F88Q -- the
+    accompanying paper is Sakar, C. O., Polat, S. O., Katircioglu, M. and Kastro, Y.
+    (2019), Real-time prediction of online shoppers' purchasing intention using
+    multilayer perceptron and LSTM recurrent neural networks, Neural Computing and
+    Applications 31(10), 6893-6908.
+  notes: >-
+    OperatingSystems, Browser, Region, and TrafficType are categorical codes.
+    Several of the page count and duration columns have many exact zeros.
+
+csv:
+  header: true
+  delimiter: ","
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  strip_whitespace: true
+  null_values: []
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: "."
+
+columns:
+  - name: Administrative
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: Administrative_Duration
+    role: feature
+    type: continuous
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: Informational
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: Informational_Duration
+    role: feature
+    type: continuous
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: ProductRelated
+    role: feature
+    type: count
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: ProductRelated_Duration
+    role: feature
+    type: continuous
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: BounceRates
+    role: feature
+    type: continuous
+    nullable: false
+    bounds:
+      lower: 0
+      upper: 1
+
+  - name: ExitRates
+    role: feature
+    type: continuous
+    nullable: false
+    bounds:
+      lower: 0
+      upper: 1
+
+  - name: PageValues
+    role: feature
+    type: continuous
+    nullable: false
+    bounds:
+      lower: 0
+
+  - name: SpecialDay
+    role: feature
+    type: ordinal
+    nullable: false
+    categories: ["0.0", "0.2", "0.4", "0.6", "0.8", "1.0"]
+
+  - name: Month
+    role: feature
+    type: ordinal
+    nullable: false
+    categories: [Feb, Mar, May, June, Jul, Aug, Sep, Oct, Nov, Dec]
+
+  - name: OperatingSystems
+    role: feature
+    type: categorical
+    nullable: false
+    categories: ["1", "2", "3", "4", "5", "6", "7", "8"]
+
+  - name: Browser
+    role: feature
+    type: categorical
+    nullable: false
+    categories: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"]
+
+  - name: Region
+    role: feature
+    type: categorical
+    nullable: false
+    categories: ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+  - name: TrafficType
+    role: feature
+    type: categorical
+    nullable: false
+    categories:
+      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10",
+       "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]
+
+  - name: VisitorType
+    role: feature
+    type: categorical
+    nullable: false
+    categories: [New_Visitor, Other, Returning_Visitor]
+
+  - name: Weekend
+    role: feature
+    type: boolean
+    nullable: false
+    categories: ["False", "True"]
+
+  - name: Revenue
+    role: target
+    type: boolean
+    nullable: false
+    categories: ["False", "True"]
+
+constraints: []

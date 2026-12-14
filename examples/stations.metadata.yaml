@@ -1,0 +1,16 @@
+metadata_version: 1
+dataset:
+  name: stations
+  description: Fictional daily measurements for two monitoring zones.
+columns:
+  - {name: zone, type: categorical, categories: [north, south]}
+  - {name: reading_date, type: date}
+  - {name: flow, type: continuous, bounds: {lower: 0}, decimal_places: 2, role: target}
+  - {name: service_status, type: categorical, categories: [active, offline]}
+  - {name: sensor_reading, type: continuous, nullable: true, decimal_places: 2}
+constraints:
+  - name: offline_sensor_has_no_reading
+    type: conditional_missing
+    if: {column: service_status, equals: offline}
+    target: sensor_reading
+    exclusive: true
