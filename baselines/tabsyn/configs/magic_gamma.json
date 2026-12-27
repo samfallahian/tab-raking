@@ -1,0 +1,49 @@
+{
+  "dataset": "magic_gamma",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "target": "Class",
+  "task_type": "binclass",
+  "csv_columns": [
+    "Flength",
+    "Fwidth",
+    "Fsize",
+    "Fconc",
+    "Fconc1",
+    "Fasym",
+    "Fm3long",
+    "Fm3trans",
+    "Falpha",
+    "Fdist",
+    "Class"
+  ],
+  "null_encoded_columns": [],
+  "null_encoding_reason": "no nullable numeric columns",
+  "categorical_missing_token": "?",
+  "categorical_missing_note": "process_dataset.py maps the literal token '?' to the string 'nan' for categorical columns, which TabSyn then models as an ordinary category and can generate back. A blank cell becomes a real np.nan and reaches OrdinalEncoder(dtype='int64'), which fails -- so never write blanks.",
+  "info_json": {
+    "name": "magic_gamma",
+    "task_type": "binclass",
+    "header": "infer",
+    "column_names": null,
+    "num_col_idx": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "cat_col_idx": [],
+    "target_col_idx": [
+      10
+    ],
+    "file_type": "csv",
+    "data_path": "data/magic_gamma/magic_gamma.csv",
+    "test_path": null
+  }
+}

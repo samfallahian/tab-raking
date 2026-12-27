@@ -1,0 +1,145 @@
+{
+  "dataset": "creditcard_fraud",
+  "rows_to_generate": 50000,
+  "seed": 17,
+  "null_encoded_columns": [],
+  "generator_config": {
+    "name": "tabjepa-baseline-creditcard_fraud",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "V1",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V2",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V3",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V4",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V5",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V6",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V7",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V8",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V9",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V10",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V11",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V12",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V13",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V14",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V15",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V16",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V17",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V18",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V19",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V20",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V21",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V22",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V23",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V24",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V25",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V26",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V27",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "V28",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Amount",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Class",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 480,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  }
+}

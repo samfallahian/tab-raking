@@ -1,0 +1,63 @@
+{
+  "id": "7b523d6b-23a0-4282-8683-226b780d7d5d",
+  "startDate": "2026-09-08T14:49:32.433683Z",
+  "endDate": "2026-09-08T14:49:37.302413Z",
+  "progress": {
+    "value": 3,
+    "max": 3
+  },
+  "status": "DONE",
+  "steps": [
+    {
+      "id": "1d9d6ce8-e455-4368-9250-5e3c3438a7bc",
+      "modelLabel": "data:tabular",
+      "computeName": "SDK",
+      "restarts": 0,
+      "taskType": "GENERATE",
+      "stepCode": "GENERATE_DATA_TABULAR",
+      "startDate": "2026-09-08T14:49:32.433683Z",
+      "endDate": "2026-09-08T14:49:33.079471Z",
+      "messages": null,
+      "errorMessage": null,
+      "progress": {
+        "value": 1,
+        "max": 1
+      },
+      "status": "DONE"
+    },
+    {
+      "id": "98b04a6f-c9db-40fc-b739-bce20d5bb67a",
+      "modelLabel": null,
+      "computeName": "SDK",
+      "restarts": 0,
+      "taskType": "GENERATE",
+      "stepCode": "FINALIZE_GENERATION",
+      "startDate": "2026-09-08T14:49:33.084531Z",
+      "endDate": "2026-09-08T14:49:37.301051Z",
+      "messages": null,
+      "errorMessage": null,
+      "progress": {
+        "value": 1,
+        "max": 1
+      },
+      "status": "DONE"
+    },
+    {
+      "id": "e8b95fb8-0bcf-4b43-bdb1-d80c3a1cf917",
+      "modelLabel": null,
+      "computeName": "SDK",
+      "restarts": 0,
+      "taskType": "GENERATE",
+      "stepCode": "DELIVER_DATA",
+      "startDate": "2026-09-08T14:49:37.302413Z",
+      "endDate": "2026-09-08T14:49:37.302413Z",
+      "messages": null,
+      "errorMessage": null,
+      "progress": {
+        "value": 1,
+        "max": 1
+      },
+      "status": "DONE"
+    }
+  ]
+}

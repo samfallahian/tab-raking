@@ -1,0 +1,221 @@
+{
+  "id": "db5e5da9-9eaa-424b-8b38-6a4846c422aa",
+  "name": "tabjepa-baseline-california_housing",
+  "description": null,
+  "trainingStatus": "DONE",
+  "trainingTime": null,
+  "metadata": null,
+  "accuracy": null,
+  "tables": [
+    {
+      "id": "6a2d9e45-c8ae-4e9c-b538-9bd8805f32c8",
+      "sourceConnectorId": "0da96397-c835-445f-857f-5a114f2c5803",
+      "location": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home/connectors/0da96397-c835-445f-857f-5a114f2c5803/data.parquet",
+      "name": "data",
+      "primaryKey": null,
+      "columns": [
+        {
+          "id": "23c037f7-35f1-423c-ae9f-076dd3d1aff0",
+          "name": "longitude",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-124.35",
+            "max": "-114.47",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "f92b147d-3e18-4dc1-b325-3ab681c5b82e",
+          "name": "latitude",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "32.54",
+            "max": "41.95",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "16060765-4f48-4116-ba4f-3797804101f6",
+          "name": "housing_median_age",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45",
+              "46",
+              "47",
+              "48",
+              "49",
+              "50",
+              "51",
+              "52"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "52a6166b-0721-4da6-a2d3-e59aae6428f5",
+          "name": "total_rooms",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "6.0",
+            "max": "39320.0",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "2f92ef4f-a5ac-44d4-9b0f-cb77d6449528",
+          "name": "total_bedrooms",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "1.0",
+            "max": "6445.0",
+            "values": null,
+            "has_null": true
+          }
+        },
+        {
+          "id": "2005db85-a955-4fd7-9309-6d5af8f3d067",
+          "name": "population",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "3.0",
+            "max": "35682.0",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "d80a1290-e3ba-4bb0-b396-1359073d9e2a",
+          "name": "households",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "1.0",
+            "max": "6082.0",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "4a9a847f-c995-4bde-a44a-43ee4192f705",
+          "name": "median_income",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.4999",
+            "max": "15.0001",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "54d23037-0878-45b1-ad6d-521bbd4d383b",
+          "name": "median_house_value",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "14999.0",
+            "max": "500001.0",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "e8b59f7e-027c-47cd-8140-da8808730683",
+          "name": "ocean_proximity",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "<1H OCEAN",
+              "INLAND",
+              "ISLAND",
+              "NEAR BAY",
+              "NEAR OCEAN"
+            ],
+            "has_null": false
+          }
+        }
+      ],
+      "foreignKeys": null,
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "tabularModelConfiguration": {
+        "model": "MOSTLY_AI/Medium",
+        "maxSampleSize": null,
+        "batchSize": null,
+        "gradientAccumulationSteps": null,
+        "maxTrainingTime": 180.0,
+        "maxEpochs": 100.0,
+        "maxSequenceWindow": 100,
+        "enableFlexibleGeneration": true,
+        "valueProtection": false,
+        "rareCategoryReplacementMethod": "CONSTANT",
+        "differentialPrivacy": null,
+        "compute": null,
+        "enableModelReport": false
+      },
+      "languageModelConfiguration": null,
+      "totalRows": 16512
+    }
+  ],
+  "constraints": null,
+  "randomState": 17
+}

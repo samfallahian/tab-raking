@@ -1,0 +1,30 @@
+{
+  "name": "heart_disease",
+  "task_type": "binclass",
+  "header": "infer",
+  "column_names": null,
+  "num_col_idx": [
+    0,
+    3,
+    4,
+    7,
+    9,
+    12
+  ],
+  "cat_col_idx": [
+    1,
+    2,
+    5,
+    6,
+    8,
+    10,
+    11,
+    14
+  ],
+  "target_col_idx": [
+    13
+  ],
+  "file_type": "csv",
+  "data_path": "data/heart_disease/heart_disease.csv",
+  "test_path": null
+}

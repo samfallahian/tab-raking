@@ -1,0 +1,77 @@
+{
+  "dataset": "online_shoppers",
+  "stage": "sample",
+  "train_rows": 9864,
+  "columns": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "Month",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "VisitorType",
+    "Weekend",
+    "Revenue"
+  ],
+  "discrete_columns": [
+    "SpecialDay",
+    "Month",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "VisitorType",
+    "Weekend",
+    "Revenue"
+  ],
+  "null_encoding": {
+    "columns": [],
+    "fill_values": {}
+  },
+  "ctgan": {
+    "embedding_dim": 128,
+    "generator_dim": [
+      256,
+      256
+    ],
+    "discriminator_dim": [
+      256,
+      256
+    ],
+    "generator_lr": 0.0002,
+    "generator_decay": 1e-06,
+    "discriminator_lr": 0.0002,
+    "discriminator_decay": 1e-06,
+    "batch_size": 500,
+    "discriminator_steps": 1,
+    "log_frequency": true,
+    "verbose": true,
+    "epochs": 300,
+    "pac": 10,
+    "enable_gpu": true
+  },
+  "seed": 17,
+  "train_seconds": 180.3,
+  "model_path": "/home/admin/sources/tab-jepa/baselines/output/ctgan/online_shoppers.model.pkl",
+  "final_losses": {
+    "Epoch": 299,
+    "Generator Loss": -0.8506838083267212,
+    "Discriminator Loss": 0.07728171348571777
+  },
+  "generated_rows": 20000,
+  "sample_seconds": 0.2,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {}
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/ctgan/online_shoppers.csv"
+}

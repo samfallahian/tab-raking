@@ -1,0 +1,26 @@
+{
+  "name": "california_housing",
+  "task_type": "regression",
+  "header": "infer",
+  "column_names": null,
+  "num_col_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cat_col_idx": [
+    9,
+    10
+  ],
+  "target_col_idx": [
+    8
+  ],
+  "file_type": "csv",
+  "data_path": "data/california_housing/california_housing.csv",
+  "test_path": null
+}

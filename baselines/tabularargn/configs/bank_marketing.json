@@ -1,0 +1,93 @@
+{
+  "dataset": "bank_marketing",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "null_encoded_columns": [],
+  "generator_config": {
+    "name": "tabjepa-baseline-bank_marketing",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "age",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "job",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "marital",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "education",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "default",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "balance",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "housing",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "loan",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "contact",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "day",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "month",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "duration",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "campaign",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "pdays",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "previous",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "poutcome",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "deposit",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  }
+}

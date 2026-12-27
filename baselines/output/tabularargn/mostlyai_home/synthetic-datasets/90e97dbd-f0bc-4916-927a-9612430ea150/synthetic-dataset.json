@@ -1,0 +1,37 @@
+{
+  "id": "90e97dbd-f0bc-4916-927a-9612430ea150",
+  "generatorId": "db5e5da9-9eaa-424b-8b38-6a4846c422aa",
+  "metadata": null,
+  "name": "tabjepa-baseline-california_housing",
+  "description": null,
+  "generationStatus": "DONE",
+  "generationTime": null,
+  "tables": [
+    {
+      "id": "89f53175-6663-46de-ac37-ca98ff8a836b",
+      "name": "data",
+      "configuration": {
+        "sampleSize": 20000,
+        "sampleSeedConnectorId": null,
+        "sampleSeedDict": null,
+        "sampleSeedData": null,
+        "samplingTemperature": 1.0,
+        "samplingTopP": 1.0,
+        "rebalancing": null,
+        "imputation": null,
+        "fairness": null,
+        "enableDataReport": false
+      },
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "foreignKeys": null,
+      "totalRows": 20000,
+      "totalDatapoints": null,
+      "sourceTableTotalRows": 16512
+    }
+  ],
+  "delivery": null,
+  "accuracy": null,
+  "compute": null,
+  "randomState": 17
+}

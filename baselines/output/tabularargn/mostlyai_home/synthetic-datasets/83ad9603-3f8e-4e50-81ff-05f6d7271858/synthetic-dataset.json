@@ -1,0 +1,37 @@
+{
+  "id": "83ad9603-3f8e-4e50-81ff-05f6d7271858",
+  "generatorId": "64f08524-481a-4c8a-9d41-8a4280ee9d05",
+  "metadata": null,
+  "name": "tabjepa-baseline-adult",
+  "description": null,
+  "generationStatus": "DONE",
+  "generationTime": null,
+  "tables": [
+    {
+      "id": "a917608b-8d57-4edd-a14e-04a2fb2dca1e",
+      "name": "data",
+      "configuration": {
+        "sampleSize": 20000,
+        "sampleSeedConnectorId": null,
+        "sampleSeedDict": null,
+        "sampleSeedData": null,
+        "samplingTemperature": 1.0,
+        "samplingTopP": 1.0,
+        "rebalancing": null,
+        "imputation": null,
+        "fairness": null,
+        "enableDataReport": false
+      },
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "foreignKeys": null,
+      "totalRows": 20000,
+      "totalDatapoints": null,
+      "sourceTableTotalRows": 26049
+    }
+  ],
+  "delivery": null,
+  "accuracy": null,
+  "compute": null,
+  "randomState": 17
+}

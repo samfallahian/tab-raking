@@ -1,0 +1,62 @@
+{
+  "dataset": "magic_gamma",
+  "stage": "sample",
+  "train_rows": 15216,
+  "columns": [
+    "Flength",
+    "Fwidth",
+    "Fsize",
+    "Fconc",
+    "Fconc1",
+    "Fasym",
+    "Fm3long",
+    "Fm3trans",
+    "Falpha",
+    "Fdist",
+    "Class"
+  ],
+  "discrete_columns": [
+    "Class"
+  ],
+  "null_encoding": {
+    "columns": [],
+    "fill_values": {}
+  },
+  "ctgan": {
+    "embedding_dim": 128,
+    "generator_dim": [
+      256,
+      256
+    ],
+    "discriminator_dim": [
+      256,
+      256
+    ],
+    "generator_lr": 0.0002,
+    "generator_decay": 1e-06,
+    "discriminator_lr": 0.0002,
+    "discriminator_decay": 1e-06,
+    "batch_size": 500,
+    "discriminator_steps": 1,
+    "log_frequency": true,
+    "verbose": true,
+    "epochs": 300,
+    "pac": 10,
+    "enable_gpu": true
+  },
+  "seed": 17,
+  "train_seconds": 234.8,
+  "model_path": "/home/admin/sources/tab-jepa/baselines/output/ctgan/magic_gamma.model.pkl",
+  "final_losses": {
+    "Epoch": 299,
+    "Generator Loss": -2.8803954124450684,
+    "Discriminator Loss": 0.012670516967773438
+  },
+  "generated_rows": 20000,
+  "sample_seconds": 0.1,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {}
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/ctgan/magic_gamma.csv"
+}

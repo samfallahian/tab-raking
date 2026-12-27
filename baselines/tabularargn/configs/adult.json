@@ -1,0 +1,85 @@
+{
+  "dataset": "adult",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "null_encoded_columns": [],
+  "generator_config": {
+    "name": "tabjepa-baseline-adult",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "age",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "workclass",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "fnlwgt",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "education",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "education-num",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "marital-status",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "occupation",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "relationship",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "race",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "sex",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "capital-gain",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "capital-loss",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "hours-per-week",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "native-country",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "income",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "id": "cddfa7d3-f5a9-44ed-b60c-3c01e651abbc",
+  "name": "tabjepa-baseline-creditcard_fraud",
+  "description": null,
+  "trainingStatus": "DONE",
+  "trainingTime": null,
+  "metadata": null,
+  "accuracy": null,
+  "tables": [
+    {
+      "id": "d0029dec-2048-458a-a011-2c3118125471",
+      "sourceConnectorId": "88aea0b9-5014-4ace-bd7e-79c8244424b6",
+      "location": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home/connectors/88aea0b9-5014-4ace-bd7e-79c8244424b6/data.parquet",
+      "name": "data",
+      "primaryKey": null,
+      "columns": [
+        {
+          "id": "2c151611-b5b9-4afd-996c-2aaf6dc0cd5e",
+          "name": "V1",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-56.407509631329",
+            "max": "2.45492999121121",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "2da77c86-36fc-43da-9f06-bf36cc6f6c33",
+          "name": "V2",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-72.7157275629303",
+            "max": "22.0577289904909",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "41c03725-16b0-489f-abbb-c79e3ee6a37b",
+          "name": "V3",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-48.3255893623954",
+            "max": "9.38255843282114",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "8f755371-2037-41a2-abc1-15ba2ffeda37",
+          "name": "V4",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-5.68317119816995",
+            "max": "16.8753440335975",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "9e9f1364-9b7d-4a2a-9045-93ac025a02d3",
+          "name": "V5",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-113.743306711146",
+            "max": "34.8016658766686",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "9d2b3e88-e1c6-4f33-aab1-42777fcf4dd9",
+          "name": "V6",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-26.1605059358433",
+            "max": "73.3016255459646",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "f277ead9-d925-4692-af9d-95550107f513",
+          "name": "V7",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-43.5572415712451",
+            "max": "120.589493945238",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "7586606d-5e7a-4516-b1d6-2b7551e967a3",
+          "name": "V8",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-73.2167184552674",
+            "max": "20.0072083651213",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "81e05699-542e-4735-a5c8-6d0456744a8a",
+          "name": "V9",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-13.4340663182301",
+            "max": "15.5949946071278",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "e2cff832-92c7-433c-8a14-c8c1820c5dbd",
+          "name": "V10",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-24.5882624372475",
+            "max": "23.7451361206545",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "32a8b997-8845-42af-94b3-afeb9775e435",
+          "name": "V11",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-4.68293054765276",
+            "max": "12.0189131816199",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "2bd1cdac-19cc-4a7e-885e-9e061ba7cd3b",
+          "name": "V12",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-18.6837146333443",
+            "max": "7.8483920756446",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "a8cd273a-4ec9-4a0d-ab18-129d81699abd",
+          "name": "V13",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-5.79188120632084",
+            "max": "7.12688295859376",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "566832dd-9ef8-4cf0-9566-c154cd882e26",
+          "name": "V14",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-19.2143254902614",
+            "max": "10.5267660517847",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "c214363d-d07a-4e54-8ef4-af348a04dad4",
+          "name": "V15",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-4.49894467676621",
+            "max": "8.87774159774277",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "0086f345-2cf4-4be9-88fa-18cddc9449d0",
+          "name": "V16",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-13.30388757707",
+            "max": "17.3151115176278",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "9251bd54-83d4-4f3b-96a0-cd2bcb7591c7",
+          "name": "V17",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-25.1627993693248",
+            "max": "9.25352625047285",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "cfc68943-ccda-4d73-b3e1-68d0c13acbe9",
+          "name": "V18",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-9.49874592104677",
+            "max": "5.04106918541184",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "2e5d4d61-4604-41ed-bd0b-09e76b07d3e7",
+          "name": "V19",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-7.21352743017759",
+            "max": "5.59197142733558",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "1c02c9e3-e526-4a9a-b759-1fdfcd208095",
+          "name": "V20",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-54.497720494566",
+            "max": "39.4209042482199",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "a118f574-0a85-4ed0-9054-d48e192c3dd5",
+          "name": "V21",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-34.8303821448146",
+            "max": "27.2028391573154",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "c3b245cb-a907-40c8-9d0e-b29157a4445c",
+          "name": "V22",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-10.933143697655",
+            "max": "10.5030900899454",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "cc83c27c-2751-4c4c-b261-8ac88c900a37",
+          "name": "V23",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-44.8077352037913",
+            "max": "22.5284116897749",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "5fe0517b-279d-4f52-8ddb-9c1a363504d3",
+          "name": "V24",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-2.83662691870341",
+            "max": "4.58454913689817",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "29bbd250-4abd-4e35-a5e9-74372d6c04a4",
+          "name": "V25",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-10.2953970749851",
+            "max": "7.51958867870916",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "60435c8a-6ca6-4af0-b0ed-b02ca7bd00e4",
+          "name": "V26",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-2.60455055280817",
+            "max": "3.5173456116238",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "bbca20bf-c811-4c5a-b109-e05af34f01d7",
+          "name": "V27",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-22.5656793207827",
+            "max": "31.6121981061363",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "6bd606c9-b83d-4c49-ade0-043671d958f4",
+          "name": "V28",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-15.4300839055349",
+            "max": "33.8478078188831",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "a117a434-20a5-4048-8efd-c01ab472c321",
+          "name": "Amount",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "25691.16",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "7faadde6-d5b2-4950-bb04-d12888d82a1c",
+          "name": "Class",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1"
+            ],
+            "has_null": false
+          }
+        }
+      ],
+      "foreignKeys": null,
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "tabularModelConfiguration": {
+        "model": "MOSTLY_AI/Medium",
+        "maxSampleSize": null,
+        "batchSize": null,
+        "gradientAccumulationSteps": null,
+        "maxTrainingTime": 480.0,
+        "maxEpochs": 100.0,
+        "maxSequenceWindow": 100,
+        "enableFlexibleGeneration": true,
+        "valueProtection": false,
+        "rareCategoryReplacementMethod": "CONSTANT",
+        "differentialPrivacy": null,
+        "compute": null,
+        "enableModelReport": false
+      },
+      "languageModelConfiguration": null,
+      "totalRows": 227847
+    }
+  ],
+  "constraints": null,
+  "randomState": 17
+}

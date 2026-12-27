@@ -11,3 +11,5 @@ __pycache__/
 /dist/
 /data/
 /outputs/
+paper/
+/baselines/output/tabularargn/mostlyai_home/**/data:tabular/

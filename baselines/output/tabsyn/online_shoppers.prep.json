@@ -1,0 +1,44 @@
+{
+  "dataset": "online_shoppers",
+  "tabsyn_root": "/home/admin/sources/tabsyn",
+  "csv": "/home/admin/sources/tabsyn/data/online_shoppers/online_shoppers.csv",
+  "rows": 9864,
+  "columns": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "Month",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "VisitorType",
+    "Weekend",
+    "Revenue"
+  ],
+  "null_encoding": {
+    "columns": [],
+    "fill_values": {}
+  },
+  "categorical_missing_token": "?",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "task_type": "binclass",
+  "stage": "sample",
+  "generated_rows": 20000,
+  "sample_seconds": 1.7,
+  "num_steps": 50,
+  "device": "cuda:0",
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {}
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabsyn/online_shoppers.csv"
+}

@@ -1,0 +1,385 @@
+{
+  "id": "7155c06c-7434-4213-82de-3b9a4409fb61",
+  "name": "tabjepa-baseline-online_shoppers",
+  "description": null,
+  "trainingStatus": "DONE",
+  "trainingTime": null,
+  "metadata": null,
+  "accuracy": null,
+  "tables": [
+    {
+      "id": "a0b73c79-50c6-4422-8419-3578203a273a",
+      "sourceConnectorId": "c124aee2-bd87-4de6-a255-cad629943356",
+      "location": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home/connectors/c124aee2-bd87-4de6-a255-cad629943356/data.parquet",
+      "name": "data",
+      "primaryKey": null,
+      "columns": [
+        {
+          "id": "3da718c8-e001-4376-a435-c1625e2bf60c",
+          "name": "Administrative",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "27",
+              "26"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "0848f6db-f8d8-417d-bbaa-730beea409a2",
+          "name": "Administrative_Duration",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "2657.318056",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "15315437-8723-4abc-8ad7-d50418bcbfb4",
+          "name": "Informational",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "12",
+              "14",
+              "24",
+              "11",
+              "13"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "4643d1e0-6bee-4c81-b120-abf015e961ca",
+          "name": "Informational_Duration",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "2256.916667",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "7d343182-991e-49c6-8a1c-5fa8a9264c13",
+          "name": "ProductRelated",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DIGIT",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "fb5a5b4b-a230-4b31-8463-7204af5777d6",
+          "name": "ProductRelated_Duration",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "43171.23338",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "27e97aeb-2577-42aa-9075-cac3c10c9d0a",
+          "name": "BounceRates",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "0.2",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "51672dec-2d86-4a38-93b3-c5dd1c18f410",
+          "name": "ExitRates",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "0.2",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "14bb0907-d6f6-4237-af89-ebd207500e92",
+          "name": "PageValues",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "361.7637419",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "9f1b8c76-64b2-44bc-a614-0d2d18352edf",
+          "name": "SpecialDay",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0.0",
+              "0.2",
+              "0.4",
+              "0.6",
+              "0.8",
+              "1.0"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "9ce6c342-c938-451d-93a1-ed31cfededff",
+          "name": "Month",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "Aug",
+              "Dec",
+              "Feb",
+              "Jul",
+              "June",
+              "Mar",
+              "May",
+              "Nov",
+              "Oct",
+              "Sep"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "52ba21d6-1d56-426c-800d-87360c965535",
+          "name": "OperatingSystems",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "3e49cd18-93b5-4ed1-b8f6-d94426b546a6",
+          "name": "Browser",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1",
+              "10",
+              "11",
+              "12",
+              "13",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "d7328090-a86d-4fbf-b79c-f438e49ce446",
+          "name": "Region",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "3f8c30bc-10d2-4ade-baca-814cb6fff3e5",
+          "name": "TrafficType",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "2",
+              "20",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "ea4b6325-3027-4622-b695-0e15e394a1ef",
+          "name": "VisitorType",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "New_Visitor",
+              "Other",
+              "Returning_Visitor"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "ea614f77-4ab8-4790-af32-b86d3ec557d8",
+          "name": "Weekend",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "False",
+              "True"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "c421d7fa-0def-41f2-905b-f266e77fa350",
+          "name": "Revenue",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "False",
+              "True"
+            ],
+            "has_null": false
+          }
+        }
+      ],
+      "foreignKeys": null,
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "tabularModelConfiguration": {
+        "model": "MOSTLY_AI/Medium",
+        "maxSampleSize": null,
+        "batchSize": null,
+        "gradientAccumulationSteps": null,
+        "maxTrainingTime": 180.0,
+        "maxEpochs": 100.0,
+        "maxSequenceWindow": 100,
+        "enableFlexibleGeneration": true,
+        "valueProtection": false,
+        "rareCategoryReplacementMethod": "CONSTANT",
+        "differentialPrivacy": null,
+        "compute": null,
+        "enableModelReport": false
+      },
+      "languageModelConfiguration": null,
+      "totalRows": 9864
+    }
+  ],
+  "constraints": null,
+  "randomState": 17
+}

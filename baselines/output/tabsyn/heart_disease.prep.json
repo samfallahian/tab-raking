@@ -1,0 +1,48 @@
+{
+  "dataset": "heart_disease",
+  "tabsyn_root": "/home/admin/sources/tabsyn",
+  "csv": "/home/admin/sources/tabsyn/data/heart_disease/heart_disease.csv",
+  "rows": 212,
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "thal",
+    "ca",
+    "target",
+    "ca__isnull"
+  ],
+  "null_encoding": {
+    "columns": [
+      "ca"
+    ],
+    "fill_values": {
+      "ca": 0.0
+    }
+  },
+  "categorical_missing_token": "?",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "task_type": "binclass",
+  "stage": "sample",
+  "generated_rows": 20000,
+  "sample_seconds": 1.4,
+  "num_steps": 50,
+  "device": "cuda:0",
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "thal": 0.00095,
+      "ca": 0.00775
+    }
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabsyn/heart_disease.csv"
+}
