@@ -11,14 +11,44 @@ from tabraking.raking import generate_raking
 from tabraking.schema import DatasetSchema, FeatureKind, FeatureSpec
 
 
-def test_raking_preserves_two_independent_parent_effects():
+def test_balanced_race_reduces_group_count_variance_and_preserves_support():
+    from tabraking.generator import balanced_race
+
+    ids = np.tile(np.arange(200), 32)
+    q = np.tile([[0.5, 0.5, 0.0]], (len(ids), 1))
+    codes = balanced_race(q, [ids], np.random.default_rng(17))
+    assert (codes < 2).all()
+    counts = np.bincount(ids, weights=codes)
+    assert np.var(counts) < 8  # Independent Binomial(32, 0.5) variance.
+
+
+def test_balanced_race_restores_row_order_with_partial_block():
+    from tabraking.generator import balanced_race
+
+    probabilities = np.array([[0, 1, 0], [0.1, 0.2, 0.7], [0.7, 0.3, 0]])
+    ids = np.arange(9003) % 3
+    codes = balanced_race(probabilities[ids], [ids], np.random.default_rng(42))
+    for group, expected in enumerate(probabilities):
+        actual = np.bincount(codes[ids == group], minlength=3) / (ids == group).sum()
+        np.testing.assert_allclose(actual, expected, atol=0.025)
+    assert np.all(probabilities[ids, codes] > 0)
+
+
+@pytest.mark.parametrize("balanced", [False, True])
+def test_raking_preserves_two_independent_parent_effects(balanced):
     rng = np.random.default_rng(6)
     a, b = rng.integers(2, size=(2, 6000))
     y = (rng.random(len(a)) < 0.1 + 0.4 * a + 0.4 * b).astype(int)
     frame = pd.DataFrame({"a": a, "b": b, "y": y})
     schema = DatasetSchema("binary", tuple(FeatureSpec(k, FeatureKind.BOOLEAN) for k in frame))
-    model = RakingGenerator(schema, {"a": (), "b": (), "y": ("a", "b")}).fit(frame)
+    parents = {"a": (), "b": (), "y": ("a", "b")}
+    model = RakingGenerator(schema, parents, balanced=balanced).fit(frame)
     sample = model.sample(5000)
+    pd.testing.assert_frame_equal(sample, model.sample(5000))
+    if not balanced:
+        pd.testing.assert_frame_equal(sample, RakingGenerator(schema, parents).fit(frame).sample(5000))
+    with pytest.raises(TypeError, match="balanced"):
+        generate_raking(frame, schema, 10, parents=parents, balanced="false")
     for key in ("a", "b"):
         np.testing.assert_allclose(
             sample.groupby(key).y.mean(), frame.groupby(key).y.mean(), atol=0.04

@@ -1,0 +1,54 @@
+{
+  "dataset": "bank_marketing",
+  "tabsyn_root": "/home/admin/sources/tabsyn",
+  "csv": "/home/admin/sources/tabsyn/data/bank_marketing/bank_marketing.csv",
+  "rows": 8930,
+  "columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "deposit",
+    "pdays__isnull"
+  ],
+  "null_encoding": {
+    "columns": [
+      "pdays"
+    ],
+    "fill_values": {
+      "pdays": 182.0
+    }
+  },
+  "categorical_missing_token": "?",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "task_type": "binclass",
+  "stage": "sample",
+  "generated_rows": 20000,
+  "sample_seconds": 1.7,
+  "num_steps": 50,
+  "device": "cuda:0",
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "job": 0.0084,
+      "education": 0.0441,
+      "contact": 0.21145,
+      "pdays": 0.7481,
+      "poutcome": 0.7481
+    }
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabsyn/bank_marketing.csv"
+}

@@ -1,0 +1,44 @@
+{
+  "dataset": "magic_gamma",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "discrete_columns": [
+    "Class"
+  ],
+  "numeric_columns": [
+    "Flength",
+    "Fwidth",
+    "Fsize",
+    "Fconc",
+    "Fconc1",
+    "Fasym",
+    "Fm3long",
+    "Fm3trans",
+    "Falpha",
+    "Fdist"
+  ],
+  "null_encoded_columns": [],
+  "null_encoding_reason": "no nullable numeric columns; nulls in discrete columns are native to CTGAN",
+  "ctgan": {
+    "embedding_dim": 128,
+    "generator_dim": [
+      256,
+      256
+    ],
+    "discriminator_dim": [
+      256,
+      256
+    ],
+    "generator_lr": 0.0002,
+    "generator_decay": 1e-06,
+    "discriminator_lr": 0.0002,
+    "discriminator_decay": 1e-06,
+    "batch_size": 500,
+    "discriminator_steps": 1,
+    "log_frequency": true,
+    "verbose": true,
+    "epochs": 300,
+    "pac": 10,
+    "enable_gpu": true
+  }
+}

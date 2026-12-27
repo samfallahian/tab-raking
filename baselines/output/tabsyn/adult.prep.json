@@ -1,0 +1,45 @@
+{
+  "dataset": "adult",
+  "tabsyn_root": "/home/admin/sources/tabsyn",
+  "csv": "/home/admin/sources/tabsyn/data/adult/adult.csv",
+  "rows": 26049,
+  "columns": [
+    "age",
+    "workclass",
+    "fnlwgt",
+    "education",
+    "education-num",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "native-country",
+    "income"
+  ],
+  "null_encoding": {
+    "columns": [],
+    "fill_values": {}
+  },
+  "categorical_missing_token": "?",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "task_type": "binclass",
+  "stage": "sample",
+  "generated_rows": 20000,
+  "sample_seconds": 1.6,
+  "num_steps": 50,
+  "device": "cuda:0",
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "workclass": 0.04335,
+      "occupation": 0.04445,
+      "native-country": 0.01805
+    }
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabsyn/adult.csv"
+}

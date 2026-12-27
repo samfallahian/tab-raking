@@ -1,0 +1,8 @@
+# Release comparison only. Use the 302 distinct Cleveland records.
+seed: 17
+data:
+  csv_path: ../data/heart_disease_cleveland.csv
+  metadata_path: ../metadata/heart_disease.yaml
+  test_fraction: 0.15
+  reserve_fraction: 0.15
+raking: {}

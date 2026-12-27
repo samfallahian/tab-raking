@@ -1,0 +1,96 @@
+{
+  "dataset": "magic_gamma",
+  "stage": "sample",
+  "generator_id": "314ac61c-bc10-4507-9fef-45a3c6aa68c5",
+  "train_rows": 15216,
+  "columns": [
+    "Flength",
+    "Fwidth",
+    "Fsize",
+    "Fconc",
+    "Fconc1",
+    "Fasym",
+    "Fm3long",
+    "Fm3trans",
+    "Falpha",
+    "Fdist",
+    "Class"
+  ],
+  "generator_config": {
+    "name": "tabjepa-baseline-magic_gamma",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "Flength",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fwidth",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fsize",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fconc",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fconc1",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fasym",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fm3long",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fm3trans",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Falpha",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Fdist",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Class",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  },
+  "seed": 17,
+  "train_seconds": 87.5,
+  "local_dir": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home",
+  "exported_generator": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/generators/generator-314ac61c.zip",
+  "ignored_config_keys": [],
+  "null_encoded_columns": [],
+  "generated_rows": 20000,
+  "sample_seconds": 13.1,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {}
+  },
+  "rare_token_counts": {},
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/magic_gamma.csv"
+}

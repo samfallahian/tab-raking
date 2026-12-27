@@ -1,0 +1,37 @@
+{
+  "id": "7b523d6b-23a0-4282-8683-226b780d7d5d",
+  "generatorId": "d1014ec4-8258-4b18-bd17-c2d9da0990cb",
+  "metadata": null,
+  "name": "tabjepa-baseline-heart_disease",
+  "description": null,
+  "generationStatus": "DONE",
+  "generationTime": null,
+  "tables": [
+    {
+      "id": "c758207a-994f-4c48-9688-cbcc1c68f05d",
+      "name": "data",
+      "configuration": {
+        "sampleSize": 20000,
+        "sampleSeedConnectorId": null,
+        "sampleSeedDict": null,
+        "sampleSeedData": null,
+        "samplingTemperature": 1.0,
+        "samplingTopP": 1.0,
+        "rebalancing": null,
+        "imputation": null,
+        "fairness": null,
+        "enableDataReport": false
+      },
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "foreignKeys": null,
+      "totalRows": 20000,
+      "totalDatapoints": null,
+      "sourceTableTotalRows": 212
+    }
+  ],
+  "delivery": null,
+  "accuracy": null,
+  "compute": null,
+  "randomState": 17
+}

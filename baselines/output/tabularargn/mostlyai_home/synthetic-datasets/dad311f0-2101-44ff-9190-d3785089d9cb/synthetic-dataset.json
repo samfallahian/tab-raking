@@ -1,0 +1,37 @@
+{
+  "id": "dad311f0-2101-44ff-9190-d3785089d9cb",
+  "generatorId": "cddfa7d3-f5a9-44ed-b60c-3c01e651abbc",
+  "metadata": null,
+  "name": "tabjepa-baseline-creditcard_fraud",
+  "description": null,
+  "generationStatus": "DONE",
+  "generationTime": null,
+  "tables": [
+    {
+      "id": "4d0a7bec-ded1-46a8-a60b-051a72c08fba",
+      "name": "data",
+      "configuration": {
+        "sampleSize": 50000,
+        "sampleSeedConnectorId": null,
+        "sampleSeedDict": null,
+        "sampleSeedData": null,
+        "samplingTemperature": 1.0,
+        "samplingTopP": 1.0,
+        "rebalancing": null,
+        "imputation": null,
+        "fairness": null,
+        "enableDataReport": false
+      },
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "foreignKeys": null,
+      "totalRows": 50000,
+      "totalDatapoints": null,
+      "sourceTableTotalRows": 227847
+    }
+  ],
+  "delivery": null,
+  "accuracy": null,
+  "compute": null,
+  "randomState": 17
+}

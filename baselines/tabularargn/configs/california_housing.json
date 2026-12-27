@@ -1,0 +1,65 @@
+{
+  "dataset": "california_housing",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "null_encoded_columns": [],
+  "generator_config": {
+    "name": "tabjepa-baseline-california_housing",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "longitude",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "latitude",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "housing_median_age",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "total_rooms",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "total_bedrooms",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "population",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "households",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "median_income",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "median_house_value",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "ocean_proximity",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  }
+}

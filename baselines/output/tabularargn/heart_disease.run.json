@@ -1,0 +1,114 @@
+{
+  "dataset": "heart_disease",
+  "stage": "sample",
+  "generator_id": "d1014ec4-8258-4b18-bd17-c2d9da0990cb",
+  "train_rows": 212,
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "thal",
+    "ca",
+    "target"
+  ],
+  "generator_config": {
+    "name": "tabjepa-baseline-heart_disease",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "age",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "sex",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "cp",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "trestbps",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "chol",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "fbs",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "restecg",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "thalach",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "exang",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "oldpeak",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "slope",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "thal",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "ca",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "target",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 30,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  },
+  "seed": 17,
+  "train_seconds": 23.2,
+  "local_dir": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home",
+  "exported_generator": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/generators/generator-d1014ec4.zip",
+  "ignored_config_keys": [],
+  "null_encoded_columns": [],
+  "generated_rows": 20000,
+  "sample_seconds": 13.0,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "thal": 0.0104,
+      "ca": 0.01125
+    }
+  },
+  "rare_token_counts": {},
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/heart_disease.csv"
+}

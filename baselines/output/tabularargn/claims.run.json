@@ -1,0 +1,98 @@
+{
+  "dataset": "claims",
+  "stage": "sample",
+  "generator_id": "6a0e3105-dd11-4893-874d-e7b939954ca3",
+  "train_rows": 2232,
+  "columns": [
+    "state",
+    "zipcode",
+    "roof_type",
+    "year_built",
+    "roof_age",
+    "loss_amount",
+    "loss_date",
+    "roof_damage_actions",
+    "catastrophe_event",
+    "catastrophe_date"
+  ],
+  "generator_config": {
+    "name": "tabjepa-baseline-claims",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "state",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "zipcode",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "roof_type",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "year_built",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "roof_age",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "loss_amount",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "loss_date",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "roof_damage_actions",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "catastrophe_event",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "catastrophe_date",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  },
+  "seed": 17,
+  "train_seconds": 23.2,
+  "local_dir": "/Users/deeplearning/Sources/tab-jepa/baselines/output/tabularargn/mostlyai_home",
+  "exported_generator": "/Users/deeplearning/Sources/tab-jepa/baselines/output/tabularargn/generators/generator-6a0e3105.zip",
+  "ignored_config_keys": [],
+  "null_encoded_columns": [],
+  "generated_rows": 5000,
+  "sample_seconds": 5.1,
+  "postprocess": {
+    "rows": 5000,
+    "missing_rate": {
+      "roof_type": 0.0034,
+      "year_built": 0.039,
+      "roof_age": 0.0006,
+      "roof_damage_actions": 0.0908,
+      "catastrophe_event": 0.1324,
+      "catastrophe_date": 0.1412
+    }
+  },
+  "rare_token_counts": {},
+  "output_csv": "/Users/deeplearning/Sources/tab-jepa/baselines/output/tabularargn/claims.csv"
+}

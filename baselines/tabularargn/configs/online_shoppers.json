@@ -1,0 +1,97 @@
+{
+  "dataset": "online_shoppers",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "null_encoded_columns": [],
+  "generator_config": {
+    "name": "tabjepa-baseline-online_shoppers",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "Administrative",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Administrative_Duration",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Informational",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "Informational_Duration",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "ProductRelated",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "ProductRelated_Duration",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "BounceRates",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "ExitRates",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "PageValues",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "SpecialDay",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "Month",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "OperatingSystems",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "Browser",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "Region",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "TrafficType",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "VisitorType",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "Weekend",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "Revenue",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  }
+}

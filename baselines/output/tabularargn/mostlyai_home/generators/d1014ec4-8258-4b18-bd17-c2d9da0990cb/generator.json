@@ -1,0 +1,450 @@
+{
+  "id": "d1014ec4-8258-4b18-bd17-c2d9da0990cb",
+  "name": "tabjepa-baseline-heart_disease",
+  "description": null,
+  "trainingStatus": "DONE",
+  "trainingTime": null,
+  "metadata": null,
+  "accuracy": null,
+  "tables": [
+    {
+      "id": "da458dc0-5ae4-4b36-8c13-db1f45f00cb0",
+      "sourceConnectorId": "c449a696-88b8-42ea-8f2a-c6c9753f835c",
+      "location": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home/connectors/c449a696-88b8-42ea-8f2a-c6c9753f835c/data.parquet",
+      "name": "data",
+      "primaryKey": null,
+      "columns": [
+        {
+          "id": "0412d4eb-6839-4fe9-a05d-0b5d6486a06d",
+          "name": "age",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "34",
+              "35",
+              "37",
+              "38",
+              "39",
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45",
+              "46",
+              "47",
+              "48",
+              "49",
+              "50",
+              "51",
+              "52",
+              "53",
+              "54",
+              "55",
+              "56",
+              "57",
+              "58",
+              "59",
+              "60",
+              "61",
+              "62",
+              "63",
+              "64",
+              "65",
+              "66",
+              "67",
+              "68",
+              "69",
+              "70",
+              "71",
+              "77"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "dece2e7a-bb9b-4aa2-b28a-b81166693152",
+          "name": "sex",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "f3aaf319-529d-41c6-a101-988fa2f913a9",
+          "name": "cp",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "deab789a-79cd-4b48-b83a-b87d4000c256",
+          "name": "trestbps",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "94",
+              "100",
+              "101",
+              "102",
+              "104",
+              "105",
+              "108",
+              "110",
+              "112",
+              "114",
+              "115",
+              "118",
+              "120",
+              "122",
+              "123",
+              "124",
+              "125",
+              "126",
+              "128",
+              "129",
+              "130",
+              "132",
+              "134",
+              "135",
+              "136",
+              "138",
+              "140",
+              "144",
+              "145",
+              "146",
+              "148",
+              "150",
+              "152",
+              "154",
+              "155",
+              "156",
+              "160",
+              "165",
+              "170",
+              "174",
+              "178",
+              "180",
+              "192",
+              "200",
+              "117",
+              "142",
+              "164"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "67616c5a-cdee-4d0f-a5b6-168860e1a5cc",
+          "name": "chol",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DIGIT",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "0b2509a7-4479-478f-8055-79b7fc2e225a",
+          "name": "fbs",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "d65ec087-aa67-4ccf-ab2c-d5f633d4edcd",
+          "name": "restecg",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1",
+              "2"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "63cb3a1d-5cc3-43b5-b388-07e50e156761",
+          "name": "thalach",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "95",
+              "96",
+              "97",
+              "99",
+              "105",
+              "108",
+              "109",
+              "111",
+              "112",
+              "113",
+              "114",
+              "115",
+              "117",
+              "122",
+              "123",
+              "124",
+              "125",
+              "126",
+              "127",
+              "130",
+              "131",
+              "132",
+              "133",
+              "136",
+              "137",
+              "138",
+              "139",
+              "140",
+              "141",
+              "142",
+              "143",
+              "144",
+              "145",
+              "146",
+              "147",
+              "148",
+              "149",
+              "150",
+              "151",
+              "152",
+              "153",
+              "154",
+              "155",
+              "156",
+              "157",
+              "158",
+              "159",
+              "160",
+              "161",
+              "162",
+              "163",
+              "164",
+              "165",
+              "166",
+              "167",
+              "168",
+              "169",
+              "170",
+              "171",
+              "172",
+              "173",
+              "174",
+              "175",
+              "177",
+              "178",
+              "179",
+              "180",
+              "181",
+              "182",
+              "186",
+              "187",
+              "195",
+              "90",
+              "103",
+              "106",
+              "116",
+              "120",
+              "134",
+              "188",
+              "194"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "6222ba51-ab6a-44aa-b1de-871353acad6f",
+          "name": "exang",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "67f68e46-b219-4c75-824e-b92986b54dbf",
+          "name": "oldpeak",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0.0",
+              "0.1",
+              "0.2",
+              "0.3",
+              "0.4",
+              "0.5",
+              "0.6",
+              "0.8",
+              "1.0",
+              "1.2",
+              "1.3",
+              "1.4",
+              "1.5",
+              "1.6",
+              "1.8",
+              "1.9",
+              "2.0",
+              "2.1",
+              "2.2",
+              "2.3",
+              "2.4",
+              "2.5",
+              "2.6",
+              "2.8",
+              "2.9",
+              "3.0",
+              "3.1",
+              "3.4",
+              "3.5",
+              "3.6",
+              "3.8",
+              "4.0",
+              "4.2",
+              "4.4",
+              "5.6",
+              "1.1",
+              "3.2"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "99a4df0c-b0e2-4a37-aa1e-9ee98b8f282e",
+          "name": "slope",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1",
+              "2"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "9f929d2a-2972-45fc-860a-31a673a68a44",
+          "name": "thal",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1.0",
+              "2.0",
+              "3.0"
+            ],
+            "has_null": true
+          }
+        },
+        {
+          "id": "f5f528b1-2c3d-4b33-9654-b1c385d61e4b",
+          "name": "ca",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "has_null": true
+          }
+        },
+        {
+          "id": "33ac70d6-06e1-428d-989b-067e54ad0daa",
+          "name": "target",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1"
+            ],
+            "has_null": false
+          }
+        }
+      ],
+      "foreignKeys": null,
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "tabularModelConfiguration": {
+        "model": "MOSTLY_AI/Medium",
+        "maxSampleSize": null,
+        "batchSize": null,
+        "gradientAccumulationSteps": null,
+        "maxTrainingTime": 30.0,
+        "maxEpochs": 100.0,
+        "maxSequenceWindow": 100,
+        "enableFlexibleGeneration": true,
+        "valueProtection": false,
+        "rareCategoryReplacementMethod": "CONSTANT",
+        "differentialPrivacy": null,
+        "compute": null,
+        "enableModelReport": false
+      },
+      "languageModelConfiguration": null,
+      "totalRows": 212
+    }
+  ],
+  "constraints": null,
+  "randomState": 17
+}

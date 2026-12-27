@@ -1,0 +1,472 @@
+{
+  "id": "76569c03-48d4-44b8-a846-1d9c5dbbcbb4",
+  "name": "tabjepa-baseline-bank_marketing",
+  "description": null,
+  "trainingStatus": "DONE",
+  "trainingTime": null,
+  "metadata": null,
+  "accuracy": null,
+  "tables": [
+    {
+      "id": "1819a979-5d12-4a0f-9c6d-e53ea393e8e7",
+      "sourceConnectorId": "45dd341b-0b40-4dbc-9341-3312d420aac6",
+      "location": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home/connectors/45dd341b-0b40-4dbc-9341-3312d420aac6/data.parquet",
+      "name": "data",
+      "primaryKey": null,
+      "columns": [
+        {
+          "id": "71e89c6e-7337-469f-8398-a8b19d9e4572",
+          "name": "age",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40",
+              "41",
+              "42",
+              "43",
+              "44",
+              "45",
+              "46",
+              "47",
+              "48",
+              "49",
+              "50",
+              "51",
+              "52",
+              "53",
+              "54",
+              "55",
+              "56",
+              "57",
+              "58",
+              "59",
+              "60",
+              "61",
+              "62",
+              "63",
+              "64",
+              "65",
+              "66",
+              "67",
+              "68",
+              "69",
+              "70",
+              "71",
+              "72",
+              "73",
+              "74",
+              "75",
+              "76",
+              "77",
+              "78",
+              "79",
+              "80",
+              "81",
+              "82",
+              "83",
+              "84",
+              "85",
+              "86",
+              "87",
+              "88",
+              "89",
+              "90",
+              "92",
+              "93",
+              "95"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "1a5b243a-72fb-4307-a281-039570a5bdd1",
+          "name": "job",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "admin.",
+              "blue-collar",
+              "entrepreneur",
+              "housemaid",
+              "management",
+              "retired",
+              "self-employed",
+              "services",
+              "student",
+              "technician",
+              "unemployed"
+            ],
+            "has_null": true
+          }
+        },
+        {
+          "id": "cc31e841-ab40-4bfe-9704-6c78660d1817",
+          "name": "marital",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "divorced",
+              "married",
+              "single"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "3db3e129-b64d-45be-8940-d04098dbc352",
+          "name": "education",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "primary",
+              "secondary",
+              "tertiary"
+            ],
+            "has_null": true
+          }
+        },
+        {
+          "id": "1535ecec-1b1e-445d-9976-2b9d208051af",
+          "name": "default",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "no",
+              "yes"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "81bda4c0-0913-41c0-bab6-3c382ad4a923",
+          "name": "balance",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-6847.0",
+            "max": "81204.0",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "b963a22c-cb32-42ff-b7ae-fda50ef0a98c",
+          "name": "housing",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "no",
+              "yes"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "14b297f6-e79e-4413-9473-1fd5d69cdde3",
+          "name": "loan",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "no",
+              "yes"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "1b9cd49a-57b3-41dd-a6de-6c277e6d8f2c",
+          "name": "contact",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "cellular",
+              "telephone"
+            ],
+            "has_null": true
+          }
+        },
+        {
+          "id": "27a72c46-197e-420a-a826-09d6678db16e",
+          "name": "day",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "8ac6e08f-d07e-484a-8ba2-72356cf7ffc2",
+          "name": "month",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "apr",
+              "aug",
+              "dec",
+              "feb",
+              "jan",
+              "jul",
+              "jun",
+              "mar",
+              "may",
+              "nov",
+              "oct",
+              "sep"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "73798898-baa5-4187-8cd8-6d5f60b104e5",
+          "name": "duration",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "2.0",
+            "max": "3881.0",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "12f32fe2-7cf4-4264-8ad9-fc546195b473",
+          "name": "campaign",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "28",
+              "29",
+              "30",
+              "33",
+              "43",
+              "63",
+              "32"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "cee441f1-625f-4491-95d1-c2d004ce88eb",
+          "name": "pdays",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DIGIT",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": null,
+            "has_null": true
+          }
+        },
+        {
+          "id": "876eb8a3-a9e4-435b-bd12-e3a5f70b0ac9",
+          "name": "previous",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_DISCRETE",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "23",
+              "27",
+              "37",
+              "55",
+              "58",
+              "21",
+              "28",
+              "29",
+              "30"
+            ],
+            "has_null": false
+          }
+        },
+        {
+          "id": "a4bb940b-b0a7-4a90-a7ff-eeb4a276df39",
+          "name": "poutcome",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "failure",
+              "other",
+              "success"
+            ],
+            "has_null": true
+          }
+        },
+        {
+          "id": "3f398b5a-3924-40a6-bf0b-734075202e94",
+          "name": "deposit",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "no",
+              "yes"
+            ],
+            "has_null": false
+          }
+        }
+      ],
+      "foreignKeys": null,
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "tabularModelConfiguration": {
+        "model": "MOSTLY_AI/Medium",
+        "maxSampleSize": null,
+        "batchSize": null,
+        "gradientAccumulationSteps": null,
+        "maxTrainingTime": 180.0,
+        "maxEpochs": 100.0,
+        "maxSequenceWindow": 100,
+        "enableFlexibleGeneration": true,
+        "valueProtection": false,
+        "rareCategoryReplacementMethod": "CONSTANT",
+        "differentialPrivacy": null,
+        "compute": null,
+        "enableModelReport": false
+      },
+      "languageModelConfiguration": null,
+      "totalRows": 8930
+    }
+  ],
+  "constraints": null,
+  "randomState": 17
+}

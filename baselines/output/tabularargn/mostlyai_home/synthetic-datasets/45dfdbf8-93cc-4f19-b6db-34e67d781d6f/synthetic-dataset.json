@@ -1,0 +1,37 @@
+{
+  "id": "45dfdbf8-93cc-4f19-b6db-34e67d781d6f",
+  "generatorId": "76569c03-48d4-44b8-a846-1d9c5dbbcbb4",
+  "metadata": null,
+  "name": "tabjepa-baseline-bank_marketing",
+  "description": null,
+  "generationStatus": "DONE",
+  "generationTime": null,
+  "tables": [
+    {
+      "id": "c87de6d6-6dc0-4125-97f0-dac338cf5c16",
+      "name": "data",
+      "configuration": {
+        "sampleSize": 20000,
+        "sampleSeedConnectorId": null,
+        "sampleSeedDict": null,
+        "sampleSeedData": null,
+        "samplingTemperature": 1.0,
+        "samplingTopP": 1.0,
+        "rebalancing": null,
+        "imputation": null,
+        "fairness": null,
+        "enableDataReport": false
+      },
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "foreignKeys": null,
+      "totalRows": 20000,
+      "totalDatapoints": null,
+      "sourceTableTotalRows": 8930
+    }
+  ],
+  "delivery": null,
+  "accuracy": null,
+  "compute": null,
+  "randomState": 17
+}

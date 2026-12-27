@@ -1,0 +1,177 @@
+{
+  "id": "314ac61c-bc10-4507-9fef-45a3c6aa68c5",
+  "name": "tabjepa-baseline-magic_gamma",
+  "description": null,
+  "trainingStatus": "DONE",
+  "trainingTime": null,
+  "metadata": null,
+  "accuracy": null,
+  "tables": [
+    {
+      "id": "9d2f4a6a-2ffe-4a31-bf6e-3cb5e2ab6ff9",
+      "sourceConnectorId": "e5d271e2-e309-4315-b796-cafcda3cfadf",
+      "location": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home/connectors/e5d271e2-e309-4315-b796-cafcda3cfadf/data.parquet",
+      "name": "data",
+      "primaryKey": null,
+      "columns": [
+        {
+          "id": "297c0e60-b6c7-47f0-8d04-2b3c6457726f",
+          "name": "Flength",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "4.2835",
+            "max": "334.177",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "0af8409d-2a54-4551-8105-335c9a1456c5",
+          "name": "Fwidth",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "256.382",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "5293c762-0226-4591-82d4-fcdb0aa3a2ff",
+          "name": "Fsize",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "1.9413",
+            "max": "5.3233",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "90085483-29e1-422f-8b5a-f823a4016adc",
+          "name": "Fconc",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0131",
+            "max": "0.893",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "57dc9fde-64e1-45d3-b1f1-853ae8e2f700",
+          "name": "Fconc1",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0003",
+            "max": "0.6752",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "57778a49-1ce4-45fe-88d7-dfb46007d4a0",
+          "name": "Fasym",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-457.9161",
+            "max": "575.2407",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "55b56254-2bb7-463f-9f74-a742398ad57c",
+          "name": "Fm3long",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-297.1717",
+            "max": "238.321",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "c6b24a5a-2d94-4f3b-ba22-44bcae4a80e7",
+          "name": "Fm3trans",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "-205.8947",
+            "max": "179.851",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "876d3c7a-4019-4111-b907-57a4e6dff806",
+          "name": "Falpha",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "0.0",
+            "max": "90.0",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "d85f0070-0741-4ea5-8c8e-892807b60f5f",
+          "name": "Fdist",
+          "included": true,
+          "modelEncodingType": "TABULAR_NUMERIC_BINNED",
+          "valueRange": {
+            "min": "1.2826",
+            "max": "495.561",
+            "values": null,
+            "has_null": false
+          }
+        },
+        {
+          "id": "725b46ac-0e62-487b-bb06-eb8065bd2c46",
+          "name": "Class",
+          "included": true,
+          "modelEncodingType": "TABULAR_CATEGORICAL",
+          "valueRange": {
+            "min": null,
+            "max": null,
+            "values": [
+              "g",
+              "h"
+            ],
+            "has_null": false
+          }
+        }
+      ],
+      "foreignKeys": null,
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "tabularModelConfiguration": {
+        "model": "MOSTLY_AI/Medium",
+        "maxSampleSize": null,
+        "batchSize": null,
+        "gradientAccumulationSteps": null,
+        "maxTrainingTime": 180.0,
+        "maxEpochs": 100.0,
+        "maxSequenceWindow": 100,
+        "enableFlexibleGeneration": true,
+        "valueProtection": false,
+        "rareCategoryReplacementMethod": "CONSTANT",
+        "differentialPrivacy": null,
+        "compute": null,
+        "enableModelReport": false
+      },
+      "languageModelConfiguration": null,
+      "totalRows": 15216
+    }
+  ],
+  "constraints": null,
+  "randomState": 17
+}

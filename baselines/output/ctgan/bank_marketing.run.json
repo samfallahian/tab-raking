@@ -1,0 +1,89 @@
+{
+  "dataset": "bank_marketing",
+  "stage": "sample",
+  "train_rows": 8930,
+  "columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "deposit",
+    "pdays__isnull"
+  ],
+  "discrete_columns": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome",
+    "deposit",
+    "pdays__isnull"
+  ],
+  "null_encoding": {
+    "columns": [
+      "pdays"
+    ],
+    "fill_values": {
+      "pdays": 182.0
+    }
+  },
+  "ctgan": {
+    "embedding_dim": 128,
+    "generator_dim": [
+      256,
+      256
+    ],
+    "discriminator_dim": [
+      256,
+      256
+    ],
+    "generator_lr": 0.0002,
+    "generator_decay": 1e-06,
+    "discriminator_lr": 0.0002,
+    "discriminator_decay": 1e-06,
+    "batch_size": 500,
+    "discriminator_steps": 1,
+    "log_frequency": true,
+    "verbose": true,
+    "epochs": 300,
+    "pac": 10,
+    "enable_gpu": true
+  },
+  "seed": 17,
+  "train_seconds": 161.9,
+  "model_path": "/home/admin/sources/tab-jepa/baselines/output/ctgan/bank_marketing.model.pkl",
+  "final_losses": {
+    "Epoch": 299,
+    "Generator Loss": -1.3492645025253296,
+    "Discriminator Loss": -0.019014835357666016
+  },
+  "generated_rows": 20000,
+  "sample_seconds": 0.2,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "job": 0.0114,
+      "education": 0.078,
+      "contact": 0.2851,
+      "pdays": 0.7,
+      "poutcome": 0.70105
+    }
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/ctgan/bank_marketing.csv"
+}

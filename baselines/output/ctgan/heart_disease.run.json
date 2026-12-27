@@ -1,0 +1,81 @@
+{
+  "dataset": "heart_disease",
+  "stage": "sample",
+  "train_rows": 212,
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "thal",
+    "ca",
+    "target",
+    "ca__isnull"
+  ],
+  "discrete_columns": [
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "thal",
+    "target",
+    "ca__isnull"
+  ],
+  "null_encoding": {
+    "columns": [
+      "ca"
+    ],
+    "fill_values": {
+      "ca": 0.0
+    }
+  },
+  "ctgan": {
+    "embedding_dim": 128,
+    "generator_dim": [
+      256,
+      256
+    ],
+    "discriminator_dim": [
+      256,
+      256
+    ],
+    "generator_lr": 0.0002,
+    "generator_decay": 1e-06,
+    "discriminator_lr": 0.0002,
+    "discriminator_decay": 1e-06,
+    "batch_size": 100,
+    "discriminator_steps": 1,
+    "log_frequency": true,
+    "verbose": true,
+    "epochs": 2000,
+    "pac": 10,
+    "enable_gpu": true
+  },
+  "seed": 17,
+  "train_seconds": 114.9,
+  "model_path": "/home/admin/sources/tab-jepa/baselines/output/ctgan/heart_disease.model.pkl",
+  "final_losses": {
+    "Epoch": 1999,
+    "Generator Loss": -1.9171836376190186,
+    "Discriminator Loss": -0.3707810640335083
+  },
+  "generated_rows": 20000,
+  "sample_seconds": 0.4,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "thal": 0.01015,
+      "ca": 0.03465
+    }
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/ctgan/heart_disease.csv"
+}

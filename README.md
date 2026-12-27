@@ -1,6 +1,6 @@
 # Tab Raking
 
-Generate synthetic rows from a CSV and a dataset schema. Tab Raking fits empirical distributions on CPU, calibrates draws to selected pairwise relationships, and evaluates the output against a held-out split. It supports mixed numeric, categorical, and date columns, structural missingness, and row-level constraints.
+Generate synthetic rows from a CSV and a dataset schema. Tab Raking fits empirical frequency tables on CPU without neural training, calibrates draws to selected pairwise relationships, and evaluates the output against a held-out split. It supports mixed numeric, categorical, and date columns, structural missingness, and row-level constraints.
 
 ## Quick start
 
@@ -16,6 +16,17 @@ tabraking-evaluate --generated outputs/stations.csv --output outputs/stations.ev
 ```
 
 The example uses fictional station measurements. Generation writes the synthetic CSV and a `stations.run.json` manifest that records the split, sampler settings, and fingerprints. Evaluation uses the manifest to verify the sample and reconstruct the holdout. Keep the source CSV, metadata, recipe, and manifest available if you want to reevaluate the sample. If you move the recipe, supply its new location with `--config`.
+
+## Reproduce the paper
+
+From the repository root, use the installed package environment to rebuild the paper tables from the saved aggregate scores. If you have the archived neural exports, the second command verifies their contents without loading model checkpoints or training anything.
+
+~~~sh
+python paper/experiments/make_tables.py
+python paper/experiments/external.py verify
+~~~
+
+The [baseline guide](baselines/README.md) explains the saved files. The [experiment guide](paper/experiments/README.md) includes optional rescoring and a protocol for other synthesizers. To rebuild the two PDFs and source archives, follow the [paper build instructions](paper/README.md).
 
 ## Use your data
 
@@ -39,6 +50,8 @@ The explicit reference uses the metadata's source CSV settings. You are responsi
 ## How generation works
 
 The sampler takes columns in dependency order. For each column, it estimates its distribution and how it changes with selected earlier columns. Across a batch, it iteratively adjusts sampling probabilities to match those pairwise margins. Continuous values are sampled within empirical quantile bins with separate mass at zero and missing values. Counts and dates draw observed values. Proposals that violate a hard rule or match a fitting row under exact-match screening are redrawn.
+
+For lower sampling noise in multi-parent columns, set `balanced: true` under `raking` in the recipe. This coordinates draws across rows with similar parent codes. Independent multi-parent draws remain the default. See the [study and reproduction guide](paper/experiments/README.md) for the comparison.
 
 For direct use from Python, import `load_metadata`, `generate_raking`, and `evaluate_data` from `tabraking`. The [Python example](docs/evaluation.md#python) shows how to keep fitting and evaluation rows disjoint.
 

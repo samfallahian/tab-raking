@@ -1,0 +1,37 @@
+{
+  "id": "73a5dc4f-5682-41e2-9738-9ffebb84b270",
+  "generatorId": "314ac61c-bc10-4507-9fef-45a3c6aa68c5",
+  "metadata": null,
+  "name": "tabjepa-baseline-magic_gamma",
+  "description": null,
+  "generationStatus": "DONE",
+  "generationTime": null,
+  "tables": [
+    {
+      "id": "4b4db6fe-e8d2-40c5-a5d3-12d16f02829e",
+      "name": "data",
+      "configuration": {
+        "sampleSize": 20000,
+        "sampleSeedConnectorId": null,
+        "sampleSeedDict": null,
+        "sampleSeedData": null,
+        "samplingTemperature": 1.0,
+        "samplingTopP": 1.0,
+        "rebalancing": null,
+        "imputation": null,
+        "fairness": null,
+        "enableDataReport": false
+      },
+      "tabularModelMetrics": null,
+      "languageModelMetrics": null,
+      "foreignKeys": null,
+      "totalRows": 20000,
+      "totalDatapoints": null,
+      "sourceTableTotalRows": 15216
+    }
+  ],
+  "delivery": null,
+  "accuracy": null,
+  "compute": null,
+  "randomState": 17
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "heart_disease",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "discrete_columns": [
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "thal",
+    "target",
+    "ca__isnull"
+  ],
+  "numeric_columns": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "ca"
+  ],
+  "null_encoded_columns": [
+    "ca"
+  ],
+  "null_encoding_reason": "CTGAN raises InvalidDataError on any null in a non-discrete column; these are re-expressed as <column> + <column>__isnull and inverted after sampling",
+  "ctgan": {
+    "embedding_dim": 128,
+    "generator_dim": [
+      256,
+      256
+    ],
+    "discriminator_dim": [
+      256,
+      256
+    ],
+    "generator_lr": 0.0002,
+    "generator_decay": 1e-06,
+    "discriminator_lr": 0.0002,
+    "discriminator_decay": 1e-06,
+    "batch_size": 100,
+    "discriminator_steps": 1,
+    "log_frequency": true,
+    "verbose": true,
+    "epochs": 2000,
+    "pac": 10,
+    "enable_gpu": true
+  }
+}

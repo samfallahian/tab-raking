@@ -78,6 +78,28 @@ def balanced_draw(probabilities: np.ndarray, rows: int, rng: np.random.Generator
     return draws
 
 
+def balanced_race(
+    probabilities: np.ndarray, parents: list[np.ndarray], rng: np.random.Generator
+) -> np.ndarray:
+    """Draw categorical codes by stratifying exponential races across nearby contexts."""
+    order = np.lexsort(parents[::-1])
+    codes = np.empty(len(order), dtype=int)
+    complete = len(order) // 32 * 32
+    for indices in (order[:complete].reshape(-1, 32), order[complete:][None, :]):
+        if not indices.size:
+            continue
+        q = probabilities[indices]
+        width = indices.shape[1]
+        # Each block and outcome needs its own permutation, not a shared row shuffle.
+        strata = np.broadcast_to(np.arange(width)[None, :, None], q.shape)
+        u = (rng.permuted(strata, axis=1) + rng.random(q.shape)) / width
+        times = -np.log(np.clip(u, np.finfo(float).tiny, np.nextafter(1.0, 0.0)))
+        times[q == 0] = np.inf
+        np.divide(times, q, out=times, where=q > 0)
+        codes[indices] = times.argmin(axis=2)
+    return codes
+
+
 class RakingGenerator:
     """Sample in dependency order, calibrating each new field to its pairwise margins.
 
@@ -97,7 +119,11 @@ class RakingGenerator:
         smoothing: float = 3.0,
         iterations: int = 6,
         bins: int = 24,
+        balanced: bool = False,
     ) -> None:
+        if not isinstance(balanced, bool):
+            raise TypeError("balanced must be a boolean")
+        self.balanced = balanced
         if set(parents) != set(schema.column_names):
             raise ValueError("Provide parents for every schema column")
         if not np.isfinite(smoothing) or smoothing <= 0 or iterations < 1 or bins < 1:
@@ -186,9 +212,20 @@ class RakingGenerator:
                 ratio = np.clip(target / np.maximum(expected, 1e-12), 0.05, 20)
                 probabilities *= ratio[ids]
                 probabilities /= probabilities.sum(axis=1, keepdims=True)
+        return self._draw(name, probabilities, groups, rng)
+
+    def _draw(
+        self,
+        name: str,
+        probabilities: np.ndarray,
+        groups: dict[str, np.ndarray],
+        rng: np.random.Generator,
+    ) -> np.ndarray:
+        if self.balanced:
+            return balanced_race(probabilities, [groups[k] for k in self.parents[name]], rng)
         cdf = probabilities.cumsum(axis=1)
         cdf[:, -1] = 1.0
-        return (cdf <= rng.random((n, 1))).sum(axis=1)
+        return (cdf <= rng.random((len(probabilities), 1))).sum(axis=1)
 
     def sample(self, rows: int, *, seed: int = 17) -> pd.DataFrame:
         if not self.columns:

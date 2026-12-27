@@ -1,0 +1,132 @@
+{
+  "dataset": "bank_marketing",
+  "stage": "sample",
+  "generator_id": "76569c03-48d4-44b8-a846-1d9c5dbbcbb4",
+  "train_rows": 8930,
+  "columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "deposit"
+  ],
+  "generator_config": {
+    "name": "tabjepa-baseline-bank_marketing",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "age",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "job",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "marital",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "education",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "default",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "balance",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "housing",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "loan",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "contact",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "day",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "month",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "duration",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "campaign",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "pdays",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "previous",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "poutcome",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          },
+          {
+            "name": "deposit",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  },
+  "seed": 17,
+  "train_seconds": 63.5,
+  "local_dir": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home",
+  "exported_generator": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/generators/generator-76569c03.zip",
+  "ignored_config_keys": [],
+  "null_encoded_columns": [],
+  "generated_rows": 20000,
+  "sample_seconds": 13.1,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "job": 0.0065,
+      "education": 0.04195,
+      "contact": 0.2014,
+      "pdays": 0.76175,
+      "poutcome": 0.7632
+    }
+  },
+  "rare_token_counts": {},
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/bank_marketing.csv"
+}

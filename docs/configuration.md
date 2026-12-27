@@ -22,6 +22,7 @@ Paths inside the recipe are relative to the YAML file. The split shuffles source
 | `bins` | `24` | Quantile bins per sign for continuous values and counts with more than 512 observed values. |
 | `smoothing` | `3.0` | Pseudo-count mass pooled toward the marginal for multi-parent tables. |
 | `iterations` | `6` | Passes over the parent margins for each sampled column. |
+| `balanced` | `false` | Coordinate multi-parent draws in blocks of up to 32 rows sorted by parent codes. This reduces count noise for similar contexts without changing each row's conditional probabilities. It is separate from release quotas (`balance_by`). |
 | `stratum` | Unset | Preserve observed support for children that use this column as a parent. |
 | `upper_bounds` | Unset | Conditional upper bounds on exact count outcomes with multiple parents. For example, `age: {year_of: loss_date, subtract: year_built}` limits age to the year of an earlier date minus an earlier count. Omit `subtract` to use the year alone. |
 | `reject_exact` | `true` | Reject full records found in the fitting split. |

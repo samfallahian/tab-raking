@@ -1,0 +1,93 @@
+{
+  "dataset": "california_housing",
+  "stage": "sample",
+  "generator_id": "db5e5da9-9eaa-424b-8b38-6a4846c422aa",
+  "train_rows": 16512,
+  "columns": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income",
+    "median_house_value",
+    "ocean_proximity"
+  ],
+  "generator_config": {
+    "name": "tabjepa-baseline-california_housing",
+    "random_state": 17,
+    "tables": [
+      {
+        "name": "data",
+        "columns": [
+          {
+            "name": "longitude",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "latitude",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "housing_median_age",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "total_rooms",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "total_bedrooms",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "population",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "households",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "median_income",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "median_house_value",
+            "model_encoding_type": "TABULAR_NUMERIC_AUTO"
+          },
+          {
+            "name": "ocean_proximity",
+            "model_encoding_type": "TABULAR_CATEGORICAL"
+          }
+        ],
+        "tabular_model_configuration": {
+          "model": "MOSTLY_AI/Medium",
+          "max_epochs": 100,
+          "max_training_time": 180,
+          "value_protection": false,
+          "enable_flexible_generation": true,
+          "enable_model_report": false
+        }
+      }
+    ]
+  },
+  "seed": 17,
+  "train_seconds": 79.4,
+  "local_dir": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/mostlyai_home",
+  "exported_generator": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/generators/generator-db5e5da9.zip",
+  "ignored_config_keys": [],
+  "null_encoded_columns": [],
+  "generated_rows": 20000,
+  "sample_seconds": 11.1,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "total_bedrooms": 0.0141
+    }
+  },
+  "rare_token_counts": {},
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabularargn/california_housing.csv"
+}

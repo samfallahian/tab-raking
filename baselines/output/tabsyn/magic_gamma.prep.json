@@ -1,0 +1,37 @@
+{
+  "dataset": "magic_gamma",
+  "tabsyn_root": "/home/admin/sources/tabsyn",
+  "csv": "/home/admin/sources/tabsyn/data/magic_gamma/magic_gamma.csv",
+  "rows": 15216,
+  "columns": [
+    "Flength",
+    "Fwidth",
+    "Fsize",
+    "Fconc",
+    "Fconc1",
+    "Fasym",
+    "Fm3long",
+    "Fm3trans",
+    "Falpha",
+    "Fdist",
+    "Class"
+  ],
+  "null_encoding": {
+    "columns": [],
+    "fill_values": {}
+  },
+  "categorical_missing_token": "?",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "task_type": "binclass",
+  "stage": "sample",
+  "generated_rows": 20000,
+  "sample_seconds": 1.7,
+  "num_steps": 50,
+  "device": "cuda:0",
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {}
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabsyn/magic_gamma.csv"
+}

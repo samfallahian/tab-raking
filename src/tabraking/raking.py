@@ -122,6 +122,7 @@ def generate_raking(
     smoothing: float = 3.0,
     iterations: int = 6,
     bins: int = 24,
+    balanced: bool = False,
 ) -> tuple[pd.DataFrame, dict]:
     """Generate unconditional rows. Novelty screening is not a privacy guarantee."""
     if rows < 1 or train.empty:
@@ -154,6 +155,7 @@ def generate_raking(
         smoothing=smoothing,
         iterations=iterations,
         bins=bins,
+        balanced=balanced,
     ).fit(train)
     constraints = ConstraintEngine(schema)
     exact_rows = train.drop_duplicates() if reject_exact else None
@@ -186,6 +188,7 @@ def generate_raking(
         "smoothing": smoothing,
         "iterations": iterations,
         "bins": bins,
+        "balanced": balanced,
         "upper_bounds": upper_bounds,
         "balance_by": balance_by,
         "reject_exact": reject_exact,

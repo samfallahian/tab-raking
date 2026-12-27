@@ -1,0 +1,135 @@
+metadata_version: 1
+dataset:
+  name: heart_disease
+  version: '1.0'
+  description: Cleveland Clinic heart-disease study. One row is one patient; the label
+    is the presence of angiographic coronary disease.
+  source: https://archive.ics.uci.edu/dataset/45/heart+disease
+  license: CC BY 4.0
+  citation: Janosi, A., Steinbrunn, W., Pfisterer, M. and Detrano, R. (1989). Heart
+    Disease. UCI Machine Learning Repository.
+  notes: The 302 distinct rows in heart_disease_cleveland.csv avoid repeated patient
+    rows across splits. The test split has only 45 rows. Report its size alongside
+    utility.
+  snapshot_date: '2026-09-03'
+csv:
+  header: true
+  delimiter: ','
+  encoding: utf-8
+  quotechar: '"'
+  skiprows: 0
+  strip_whitespace: true
+  null_values: []
+  keep_default_na: true
+  allow_extra_columns: false
+  decimal: .
+columns:
+- name: age
+  role: feature
+  type: count
+  nullable: false
+  bounds:
+    lower: 18
+    upper: 120
+- name: sex
+  role: feature
+  type: boolean
+  nullable: false
+  categories:
+  - '0'
+  - '1'
+- name: cp
+  role: feature
+  type: categorical
+  nullable: false
+  categories:
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+- name: trestbps
+  role: feature
+  type: count
+  nullable: false
+  bounds:
+    lower: 50
+    upper: 300
+- name: chol
+  role: feature
+  type: count
+  nullable: false
+  bounds:
+    lower: 0
+    upper: 700
+- name: fbs
+  role: feature
+  type: boolean
+  nullable: false
+  categories:
+  - '0'
+  - '1'
+- name: restecg
+  role: feature
+  type: categorical
+  nullable: false
+  categories:
+  - '0'
+  - '1'
+  - '2'
+- name: thalach
+  role: feature
+  type: count
+  nullable: false
+  bounds:
+    lower: 40
+    upper: 250
+- name: exang
+  role: feature
+  type: boolean
+  nullable: false
+  categories:
+  - '0'
+  - '1'
+- name: oldpeak
+  role: feature
+  type: continuous
+  nullable: false
+  decimal_places: 1
+  bounds:
+    lower: 0
+    upper: 10
+- name: slope
+  role: feature
+  type: ordinal
+  nullable: false
+  categories:
+  - '0'
+  - '1'
+  - '2'
+- name: thal
+  role: feature
+  type: categorical
+  nullable: true
+  missing_values:
+  - '0'
+  categories:
+  - '1.0'
+  - '2.0'
+  - '3.0'
+- name: ca
+  role: feature
+  type: count
+  nullable: true
+  missing_values:
+  - '4'
+  bounds:
+    lower: 0
+    upper: 3
+- name: target
+  role: target
+  type: boolean
+  nullable: false
+  categories:
+  - '0'
+  - '1'
+constraints: []

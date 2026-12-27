@@ -1,0 +1,43 @@
+{
+  "dataset": "california_housing",
+  "tabsyn_root": "/home/admin/sources/tabsyn",
+  "csv": "/home/admin/sources/tabsyn/data/california_housing/california_housing.csv",
+  "rows": 16512,
+  "columns": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income",
+    "median_house_value",
+    "ocean_proximity",
+    "total_bedrooms__isnull"
+  ],
+  "null_encoding": {
+    "columns": [
+      "total_bedrooms"
+    ],
+    "fill_values": {
+      "total_bedrooms": 435.0
+    }
+  },
+  "categorical_missing_token": "?",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "task_type": "regression",
+  "stage": "sample",
+  "generated_rows": 20000,
+  "sample_seconds": 1.7,
+  "num_steps": 50,
+  "device": "cuda:0",
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "total_bedrooms": 0.00965
+    }
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/tabsyn/california_housing.csv"
+}

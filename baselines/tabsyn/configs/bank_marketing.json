@@ -1,0 +1,66 @@
+{
+  "dataset": "bank_marketing",
+  "rows_to_generate": 20000,
+  "seed": 17,
+  "target": "deposit",
+  "task_type": "binclass",
+  "csv_columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "deposit",
+    "pdays__isnull"
+  ],
+  "null_encoded_columns": [
+    "pdays"
+  ],
+  "null_encoding_reason": "TabSyn mean-imputes numeric nulls in src/data.py::num_process_nans before the model sees them, so missingness could never be reproduced; these are re-expressed as <column> + <column>__isnull and inverted after sampling",
+  "categorical_missing_token": "?",
+  "categorical_missing_note": "process_dataset.py maps the literal token '?' to the string 'nan' for categorical columns, which TabSyn then models as an ordinary category and can generate back. A blank cell becomes a real np.nan and reaches OrdinalEncoder(dtype='int64'), which fails -- so never write blanks.",
+  "info_json": {
+    "name": "bank_marketing",
+    "task_type": "binclass",
+    "header": "infer",
+    "column_names": null,
+    "num_col_idx": [
+      0,
+      5,
+      9,
+      11,
+      12,
+      13,
+      14
+    ],
+    "cat_col_idx": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      15,
+      17
+    ],
+    "target_col_idx": [
+      16
+    ],
+    "file_type": "csv",
+    "data_path": "data/bank_marketing/bank_marketing.csv",
+    "test_path": null
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "dataset": "adult",
+  "stage": "sample",
+  "train_rows": 26049,
+  "columns": [
+    "age",
+    "workclass",
+    "fnlwgt",
+    "education",
+    "education-num",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "native-country",
+    "income"
+  ],
+  "discrete_columns": [
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country",
+    "income"
+  ],
+  "null_encoding": {
+    "columns": [],
+    "fill_values": {}
+  },
+  "ctgan": {
+    "embedding_dim": 128,
+    "generator_dim": [
+      256,
+      256
+    ],
+    "discriminator_dim": [
+      256,
+      256
+    ],
+    "generator_lr": 0.0002,
+    "generator_decay": 1e-06,
+    "discriminator_lr": 0.0002,
+    "discriminator_decay": 1e-06,
+    "batch_size": 500,
+    "discriminator_steps": 1,
+    "log_frequency": true,
+    "verbose": true,
+    "epochs": 300,
+    "pac": 10,
+    "enable_gpu": true
+  },
+  "seed": 17,
+  "train_seconds": 353.1,
+  "model_path": "/home/admin/sources/tab-jepa/baselines/output/ctgan/adult.model.pkl",
+  "final_losses": {
+    "Epoch": 299,
+    "Generator Loss": -0.6895077228546143,
+    "Discriminator Loss": -0.2789331078529358
+  },
+  "generated_rows": 20000,
+  "sample_seconds": 0.2,
+  "postprocess": {
+    "rows": 20000,
+    "missing_rate": {
+      "workclass": 0.06715,
+      "occupation": 0.06945,
+      "native-country": 0.049
+    }
+  },
+  "output_csv": "/home/admin/sources/tab-jepa/baselines/output/ctgan/adult.csv"
+}
