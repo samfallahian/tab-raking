@@ -9,7 +9,7 @@ __pycache__/
 .coverage
 /build/
 /dist/
-/data/
+/data/creditcard_fraud_detection.csv
 /outputs/
 paper/
 /baselines/output/tabularargn/mostlyai_home/**/data:tabular/
