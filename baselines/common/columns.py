@@ -1,6 +1,6 @@
-"""Translate a TabJEPA schema into the column vocabulary each baseline expects.
+"""Translate a Tab Raking schema into the column vocabulary each baseline expects.
 
-The TabJEPA metadata files are the single source of truth for column semantics, so
+The dataset metadata files are the single source of truth for column semantics, so
 every baseline config is derived from them rather than hand-written. That means a
 change to `metadata/*.yaml` propagates to all three baselines by regenerating, and
 there is no second copy of the schema to drift out of sync.
@@ -8,16 +8,9 @@ there is no second copy of the schema to drift out of sync.
 
 from __future__ import annotations
 
-from ._paths import ensure_tabjepa_importable
+from tabraking.schema import DatasetSchema, FeatureKind, FeatureRole, FeatureSpec
 
-ensure_tabjepa_importable()
-
-from tabjepa.schema import DatasetSchema, FeatureKind, FeatureRole, FeatureSpec  # noqa: E402
-
-# TabJEPA models these as softmax heads over a vocabulary; every baseline should treat
-# them as unordered discrete columns. `ordinal` is included deliberately: none of the
-# three baselines has an ordinal-aware encoder, so declaring an ordinal column as
-# numeric would invent a metric on labels that have none.
+# The three neural baselines use an unordered encoding for ordinal labels.
 DISCRETE_KINDS = {FeatureKind.CATEGORICAL, FeatureKind.BOOLEAN, FeatureKind.ORDINAL}
 NUMERIC_KINDS = {FeatureKind.CONTINUOUS, FeatureKind.COUNT}
 
@@ -63,35 +56,6 @@ def target_column(schema: DatasetSchema) -> str | None:
         if feature.role is FeatureRole.TARGET:
             return feature.name
     return None
-
-
-def integer_columns(schema: DatasetSchema) -> list[str]:
-    """Columns whose generated values must land on whole numbers.
-
-    `effective_decimal_places == 0` covers every `count` column plus any `continuous`
-    column that declared `decimal_places: 0`.
-    """
-    return [
-        f.name
-        for f in schema.features
-        if f.kind in NUMERIC_KINDS and f.effective_decimal_places == 0
-    ]
-
-
-def decimal_places(schema: DatasetSchema) -> dict[str, int]:
-    return {
-        f.name: f.effective_decimal_places
-        for f in schema.features
-        if f.kind in NUMERIC_KINDS and f.effective_decimal_places is not None
-    }
-
-
-def bounds(schema: DatasetSchema) -> dict[str, tuple[float | None, float | None]]:
-    return {
-        f.name: (f.lower, f.upper)
-        for f in schema.features
-        if f.kind in NUMERIC_KINDS and (f.lower is not None or f.upper is not None)
-    }
 
 
 def declared_categories(schema: DatasetSchema) -> dict[str, list[str]]:

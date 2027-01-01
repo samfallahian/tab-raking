@@ -1,6 +1,6 @@
-"""Third-party baseline comparisons for TabJEPA-Flow.
+"""Training runners and reproducible benchmarks for Tab Raking."""
 
-Deliberately outside `src/tabjepa`: nothing in the main package imports from here, so
-the baselines can depend on the pipeline (for the schema, the split and the evaluator)
-without the pipeline ever depending on them.
-"""
+from pathlib import Path
+
+BASELINES_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = BASELINES_ROOT.parent

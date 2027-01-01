@@ -5,10 +5,8 @@ Run this after changing anything in `metadata/` or `configs/`:
     python -m baselines.make_inputs                 # all models, all datasets
     python -m baselines.make_inputs --check         # fail if anything is stale
 
-Everything it writes is derived from the TabJEPA metadata, so the column types,
-nullability, bounds and target of a baseline config can never disagree with what
-TabJEPA-Flow was trained on. Hand-editing the generated files is possible but will be
-silently overwritten -- change `metadata/*.yaml` or the override table below instead.
+The generated files use the Tab Raking recipes and metadata for column types,
+target roles, split seeds, and sample sizes. Regenerate them after editing metadata.
 
 Outputs:
 
@@ -25,7 +23,8 @@ import json
 from pathlib import Path
 
 from baselines.common import columns as cols
-from baselines.common.datasets import BASELINES_ROOT, DATASETS, load_dataset
+from baselines import BASELINES_ROOT
+from baselines.common.datasets import DATASETS, load_dataset
 from baselines.common.nulls import indicator_name
 
 # --- per-dataset hyperparameter overrides -------------------------------------------
@@ -127,7 +126,7 @@ def tabularargn_config(name: str) -> dict:
         # seeding/imputation/rebalancing, none of which this benchmark uses -- so it is
         # a reasonable ablation, but the default is the more defensible headline.
         "enable_flexible_generation": True,
-        # Report generation is pure overhead here; we score with TabJEPA's evaluator.
+        # Report generation is pure overhead here; we score with the Tab Raking evaluator.
         "enable_model_report": False,
     }
     model_config.update(TABULARARGN_OVERRIDES.get(name, {}))
@@ -141,7 +140,7 @@ def tabularargn_config(name: str) -> dict:
         # categorical columns alike.
         "null_encoded_columns": [],
         "generator_config": {
-            "name": f"tabjepa-baseline-{name}",
+            "name": f"tab-raking-baseline-{name}",
             "random_state": dataset.seed,
             "tables": [
                 {

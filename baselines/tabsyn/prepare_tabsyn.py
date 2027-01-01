@@ -1,10 +1,10 @@
-"""Write a TabJEPA benchmark dataset into a TabSyn clone in the layout it expects.
+"""Write a Tab Raking benchmark dataset into a TabSyn clone in the layout it expects.
 
     python -m baselines.tabsyn.prepare_tabsyn --dataset bank_marketing --tabsyn-root ~/src/tabsyn
 
 Creates, inside the clone:
 
-    data/<dataset>/<dataset>.csv     the TabJEPA training split, TabSyn-encoded
+    data/<dataset>/<dataset>.csv     the Tab Raking training split, TabSyn-encoded
     data/Info/<dataset>.json         the metadata TabSyn's process_dataset.py reads
 
 Then run, from the clone root:
@@ -38,7 +38,7 @@ Three encoding decisions, all forced by how TabSyn preprocesses:
 
 Consequence of (3), and the one place TabSyn is not exactly on par with the others:
 it trains on ~90% of the shared training split, holding the other 10% back as the
-VAE's validation set. It never sees the TabJEPA validation or test rows.
+VAE's validation set. The reserved rows and benchmark holdout are excluded from this split.
 """
 
 from __future__ import annotations
@@ -47,17 +47,20 @@ import argparse
 import json
 import shutil
 from pathlib import Path
+from shlex import join
 
 import pandas as pd
 
+from baselines import BASELINES_ROOT
 from baselines.common import columns as cols
 from baselines.common import nulls
-from baselines.common.datasets import load_dataset, verify_against_holdout
+from baselines.common.datasets import load_dataset
 
 CONFIG_DIR = Path(__file__).resolve().parent / "configs"
 INFO_DIR = Path(__file__).resolve().parent / "info"
 
 CATEGORICAL_MISSING_TOKEN = "?"
+OUTPUT_DIR = BASELINES_ROOT / "output" / "tabsyn"
 
 
 def load_config(name: str) -> dict:
@@ -115,9 +118,10 @@ def build_frame(dataset_name: str) -> tuple[pd.DataFrame, nulls.NullEncoding, di
     return prepared, encoding, config
 
 
-def prepare(dataset_name: str, tabsyn_root: Path, force: bool) -> None:
+def prepare(
+    dataset_name: str, tabsyn_root: Path, force: bool, output_dir: Path = OUTPUT_DIR
+) -> None:
     dataset = load_dataset(dataset_name)
-    print(verify_against_holdout(dataset))
 
     if not (tabsyn_root / "process_dataset.py").is_file():
         raise SystemExit(
@@ -145,9 +149,8 @@ def prepare(dataset_name: str, tabsyn_root: Path, force: bool) -> None:
     shutil.copyfile(info_source, info_dir / f"{dataset_name}.json")
 
     # Record the encoding next to our outputs so sampling can invert it later.
-    state_dir = Path(__file__).resolve().parents[1] / "output" / "tabsyn"
-    state_dir.mkdir(parents=True, exist_ok=True)
-    (state_dir / f"{dataset_name}.prep.json").write_text(
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / f"{dataset_name}.prep.json").write_text(
         json.dumps(
             {
                 "dataset": dataset_name,
@@ -191,8 +194,10 @@ def prepare(dataset_name: str, tabsyn_root: Path, force: bool) -> None:
     print(f"  python main.py --dataname {dataset_name} --method tabsyn --mode train")
     print("Then, back here:")
     print(
-        f"  python -m baselines.tabsyn.sample_tabsyn --dataset {dataset_name} "
-        f"--tabsyn-root {tabsyn_root}"
+        "  " + join([
+            "python", "-m", "baselines.tabsyn.sample_tabsyn", "--dataset", dataset_name,
+            "--tabsyn-root", str(tabsyn_root), "--output-dir", str(output_dir),
+        ])
     )
 
 
@@ -203,8 +208,14 @@ def main() -> None:
         "--tabsyn-root", required=True, help="Path to your clone of amazon-science/tabsyn"
     )
     parser.add_argument("--force", action="store_true", help="Overwrite an existing CSV")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR, help="Directory for the preparation manifest")
     arguments = parser.parse_args()
-    prepare(arguments.dataset, Path(arguments.tabsyn_root).expanduser().resolve(), arguments.force)
+    prepare(
+        arguments.dataset,
+        Path(arguments.tabsyn_root).expanduser().resolve(),
+        arguments.force,
+        arguments.output_dir.expanduser().resolve(),
+    )
 
 
 if __name__ == "__main__":

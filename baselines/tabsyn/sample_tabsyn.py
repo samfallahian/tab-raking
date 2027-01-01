@@ -40,8 +40,9 @@ from types import SimpleNamespace
 
 import pandas as pd
 
+from baselines import BASELINES_ROOT
 from baselines.common import nulls, postprocess
-from baselines.common.datasets import BASELINES_ROOT, load_dataset
+from baselines.common.datasets import load_dataset
 
 OUTPUT_DIR = BASELINES_ROOT / "output" / "tabsyn"
 
@@ -75,11 +76,13 @@ def tabsyn_context(root: Path):
                 pass
 
 
-def sample(dataset_name: str, tabsyn_root: Path, rows: int | None, device: str | None,
-           steps: int) -> Path:
+def sample(
+    dataset_name: str, tabsyn_root: Path, rows: int | None, device: str | None,
+    steps: int, output_dir: Path = OUTPUT_DIR,
+) -> Path:
     dataset = load_dataset(dataset_name)
 
-    prep_path = OUTPUT_DIR / f"{dataset_name}.prep.json"
+    prep_path = output_dir / f"{dataset_name}.prep.json"
     if not prep_path.is_file():
         raise SystemExit(
             f"No prep record at {prep_path}. Run baselines.tabsyn.prepare_tabsyn first."
@@ -163,7 +166,7 @@ def sample(dataset_name: str, tabsyn_root: Path, rows: int | None, device: str |
     final, report = postprocess.finalize(
         decoded, dataset.schema, reference=dataset.train_frame()
     )
-    output = OUTPUT_DIR / f"{dataset_name}.csv"
+    output = output_dir / f"{dataset_name}.csv"
     postprocess.write_csv(final, output)
 
     prep.update(
@@ -182,10 +185,10 @@ def sample(dataset_name: str, tabsyn_root: Path, rows: int | None, device: str |
     return output
 
 
-def evaluate(dataset_name: str) -> None:
+def evaluate(dataset_name: str, output_dir: Path = OUTPUT_DIR) -> None:
     import subprocess
 
-    generated = OUTPUT_DIR / f"{dataset_name}.csv"
+    generated = output_dir / f"{dataset_name}.csv"
     if not generated.is_file():
         raise SystemExit(f"No generated CSV at {generated}.")
     subprocess.run(
@@ -198,7 +201,7 @@ def evaluate(dataset_name: str) -> None:
             "--generated",
             str(generated),
             "--output",
-            str(OUTPUT_DIR / f"{dataset_name}.eval.json"),
+            str(output_dir / f"{dataset_name}.eval.json"),
         ],
         check=True,
     )
@@ -220,7 +223,9 @@ def main() -> None:
         "ignores its own --steps flag.",
     )
     parser.add_argument("--no-evaluate", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR, help="Directory used during preparation and sampling")
     arguments = parser.parse_args()
+    output_dir = arguments.output_dir.expanduser().resolve()
 
     sample(
         arguments.dataset,
@@ -228,9 +233,10 @@ def main() -> None:
         arguments.rows,
         arguments.device,
         arguments.steps,
+        output_dir,
     )
     if not arguments.no_evaluate:
-        evaluate(arguments.dataset)
+        evaluate(arguments.dataset, output_dir)
 
 
 if __name__ == "__main__":

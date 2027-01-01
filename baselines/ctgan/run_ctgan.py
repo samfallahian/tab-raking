@@ -1,9 +1,9 @@
-"""Train CTGAN on a TabJEPA-Flow benchmark dataset and generate synthetic rows.
+"""Train CTGAN on a Tab Raking benchmark dataset and generate synthetic rows.
 
     python -m baselines.ctgan.run_ctgan --dataset bank_marketing
     python -m baselines.ctgan.run_ctgan --dataset bank_marketing --stage evaluate
 
-Reads `baselines/ctgan/configs/<dataset>.json`, which is generated from the TabJEPA
+Reads `baselines/ctgan/configs/<dataset>.json`, which is generated from the Tab Raking
 metadata by `python -m baselines.make_inputs`. Writes:
 
     baselines/output/ctgan/<dataset>.csv        synthetic rows
@@ -45,8 +45,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from baselines import BASELINES_ROOT
 from baselines.common import nulls, postprocess
-from baselines.common.datasets import BASELINES_ROOT, load_dataset, verify_against_holdout
+from baselines.common.datasets import load_dataset
 
 CONFIG_DIR = Path(__file__).resolve().parent / "configs"
 OUTPUT_DIR = BASELINES_ROOT / "output" / "ctgan"
@@ -79,10 +80,9 @@ def build_synthesizer(config: dict, seed: int, device_override: str | None):
     return model
 
 
-def train(dataset_name: str, device: str | None) -> None:
+def train(dataset_name: str, device: str | None, output_dir: Path = OUTPUT_DIR) -> None:
     dataset = load_dataset(dataset_name)
     config = load_config(dataset_name)
-    print(verify_against_holdout(dataset))
 
     frame = dataset.train_frame()
     encoding = nulls.fit(frame, config["null_encoded_columns"])
@@ -129,8 +129,8 @@ def train(dataset_name: str, device: str | None) -> None:
     model.fit(prepared, discrete)
     elapsed = time.time() - started
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    model_path = OUTPUT_DIR / f"{dataset_name}.model.pkl"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    model_path = output_dir / f"{dataset_name}.model.pkl"
     model.save(str(model_path))
 
     losses = getattr(model, "loss_values", None)
@@ -151,22 +151,24 @@ def train(dataset_name: str, device: str | None) -> None:
             else None
         ),
     }
-    (OUTPUT_DIR / f"{dataset_name}.run.json").write_text(
+    (output_dir / f"{dataset_name}.run.json").write_text(
         json.dumps(run, indent=2) + "\n", encoding="utf-8"
     )
     print(f"[ctgan] {dataset_name}: trained in {elapsed / 60:.1f} min -> {model_path}")
 
 
-def sample(dataset_name: str, rows: int | None, device: str | None) -> Path:
+def sample(
+    dataset_name: str, rows: int | None, device: str | None, output_dir: Path = OUTPUT_DIR
+) -> Path:
     from ctgan import CTGAN
 
     dataset = load_dataset(dataset_name)
     config = load_config(dataset_name)
-    model_path = OUTPUT_DIR / f"{dataset_name}.model.pkl"
+    model_path = output_dir / f"{dataset_name}.model.pkl"
     if not model_path.is_file():
         raise SystemExit(f"No fitted model at {model_path}. Run --stage train first.")
 
-    run_path = OUTPUT_DIR / f"{dataset_name}.run.json"
+    run_path = output_dir / f"{dataset_name}.run.json"
     run = json.loads(run_path.read_text(encoding="utf-8")) if run_path.is_file() else {}
     encoding = nulls.NullEncoding.from_dict(
         run.get("null_encoding") or {"columns": config["null_encoded_columns"]}
@@ -191,7 +193,7 @@ def sample(dataset_name: str, rows: int | None, device: str | None) -> Path:
     final, report = postprocess.finalize(
         decoded, dataset.schema, reference=dataset.train_frame()
     )
-    output = OUTPUT_DIR / f"{dataset_name}.csv"
+    output = output_dir / f"{dataset_name}.csv"
     postprocess.write_csv(final, output)
 
     run.update(
@@ -208,11 +210,11 @@ def sample(dataset_name: str, rows: int | None, device: str | None) -> Path:
     return output
 
 
-def evaluate(dataset_name: str) -> None:
+def evaluate(dataset_name: str, output_dir: Path = OUTPUT_DIR) -> None:
     import subprocess
     import sys
 
-    generated = OUTPUT_DIR / f"{dataset_name}.csv"
+    generated = output_dir / f"{dataset_name}.csv"
     if not generated.is_file():
         raise SystemExit(f"No generated CSV at {generated}. Run --stage sample first.")
     subprocess.run(
@@ -225,7 +227,7 @@ def evaluate(dataset_name: str) -> None:
             "--generated",
             str(generated),
             "--output",
-            str(OUTPUT_DIR / f"{dataset_name}.eval.json"),
+            str(output_dir / f"{dataset_name}.eval.json"),
         ],
         check=True,
     )
@@ -244,14 +246,16 @@ def main() -> None:
         help="Force CPU or GPU. CTGAN's enable_gpu=True picks MPS on Apple silicon, "
         "where the WGAN-GP double backward is untested; use cpu for a safe baseline.",
     )
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR, help="Directory for models, samples, and reports")
     arguments = parser.parse_args()
+    output_dir = arguments.output_dir.expanduser().resolve()
 
     if arguments.stage in ("all", "train"):
-        train(arguments.dataset, arguments.device)
+        train(arguments.dataset, arguments.device, output_dir)
     if arguments.stage in ("all", "sample"):
-        sample(arguments.dataset, arguments.rows, arguments.device)
+        sample(arguments.dataset, arguments.rows, arguments.device, output_dir)
     if arguments.stage in ("all", "evaluate"):
-        evaluate(arguments.dataset)
+        evaluate(arguments.dataset, output_dir)
 
 
 if __name__ == "__main__":

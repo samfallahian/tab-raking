@@ -1,31 +1,14 @@
-"""Turn a baseline's raw output into a CSV the shared evaluator can read.
-
-The line this module walks: it may fix things that are **artefacts of the harness**
-(a column missing, an int column returned as float, a value written as ``1`` where the
-reference file says ``1.0``) but it must not fix things that are **failures of the
-model**. Clipping an out-of-range value or replacing an invented category would hide
-exactly what `constraint_validity` in the evaluation report exists to measure, so both
-are off by default and available only behind explicit flags for a separate ablation.
-
-TabJEPA-Flow does enforce bounds and category support on its own output, so leaving
-them unenforced here is not a like-for-like comparison of the *sampling pipelines* --
-it is a like-for-like comparison of the *models*, with the difference reported rather
-than repaired. `--clip-to-bounds` exists for anyone who wants the other framing; say
-which one you used.
-"""
+"""Align baseline output to the schema and format it for evaluation."""
 
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 
-from ._paths import ensure_tabjepa_importable
+from tabraking.data.dates import date_strings, numeric_values
+from tabraking.schema import DatasetSchema
 
-ensure_tabjepa_importable()
-
-from tabjepa.schema import DatasetSchema  # noqa: E402
-
-from . import columns as columns_mod  # noqa: E402
+from . import columns as columns_mod
 
 
 def finalize(
@@ -36,16 +19,7 @@ def finalize(
     clip_to_bounds: bool = False,
     drop_unknown_categories: bool = False,
 ) -> tuple[pd.DataFrame, dict]:
-    """Align a generated frame to the schema. Returns the frame and a report.
-
-    ``reference`` is the training frame; when supplied, discrete columns are cast back
-    to its dtypes. That matters more than it looks: `tabjepa.evaluation._normalize_frame`
-    compares discrete columns via ``astype(str)``, so a float-coded categorical like
-    heart_disease's ``thal`` must stringify to ``"1.0"`` on both sides. A generated
-    column that came back as the integer ``1`` would mismatch every row of a reference
-    that reads ``1.0`` -- a pure harness artefact that would look like total category
-    collapse in the report.
-    """
+    """Align generated columns and optionally restore the training frame's dtypes."""
 
     report: dict = {"rows": int(len(frame))}
     out = frame.copy()
@@ -62,10 +36,6 @@ def finalize(
         report["dropped_extra_columns"] = extra
     out = out.loc[:, expected].copy()
 
-    numeric = set(columns_mod.numeric_columns(schema))
-    integers = set(columns_mod.integer_columns(schema))
-    places = columns_mod.decimal_places(schema)
-    limits = columns_mod.bounds(schema)
     declared = columns_mod.declared_categories(schema)
 
     clipped: dict[str, int] = {}
@@ -75,22 +45,31 @@ def finalize(
         name = feature.name
         series = out[name]
 
-        if name in numeric:
-            series = pd.to_numeric(series, errors="coerce")
-            if clip_to_bounds and name in limits:
-                lower, upper = limits[name]
+        if feature.is_numeric:
+            if feature.is_date and not pd.api.types.is_numeric_dtype(series.dtype):
+                series = numeric_values(series, feature)
+            else:
+                series = pd.to_numeric(series, errors="coerce")
+            lower, upper = feature.lower, feature.upper
+            if clip_to_bounds and (lower is not None or upper is not None):
                 before = series.copy()
                 if lower is not None:
                     series = series.clip(lower=lower)
                 if upper is not None:
                     series = series.clip(upper=upper)
-                changed = int((~np.isclose(before, series, equal_nan=True)).sum())
+                changed = int((~np.isclose(
+                    before.to_numpy(dtype=float, na_value=np.nan),
+                    series.to_numpy(dtype=float, na_value=np.nan),
+                    equal_nan=True,
+                )).sum())
                 if changed:
                     clipped[name] = changed
-            digits = places.get(name)
+            digits = feature.effective_decimal_places
             if digits is not None:
                 series = series.round(digits)
-            if name in integers:
+            if feature.is_date:
+                series = date_strings(series, feature.date_format)
+            elif digits == 0:
                 # Nullable integer, so a legitimately missing cell survives rounding.
                 series = series.astype("Float64").round(0).astype("Int64")
             out[name] = series
@@ -127,13 +106,7 @@ def finalize(
 
 
 def write_csv(frame: pd.DataFrame, path) -> None:
-    """Write nulls as empty fields, which is what the reference holdout.csv uses.
-
-    `tabjepa.evaluate._read_csv` applies only `csv.null_values` from the metadata, not
-    the per-column `missing_values` tokens, so writing e.g. ``unknown`` for a missing
-    bank_marketing job would come back as a literal category and be scored against a
-    reference that has an empty cell there.
-    """
+    """Write a headered CSV with missing values represented by blank cells."""
 
     path.parent.mkdir(parents=True, exist_ok=True)
     frame.to_csv(path, index=False, na_rep="")

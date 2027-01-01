@@ -4,7 +4,7 @@
   "seed": 17,
   "null_encoded_columns": [],
   "generator_config": {
-    "name": "tabjepa-baseline-magic_gamma",
+    "name": "tab-raking-baseline-magic_gamma",
     "random_state": 17,
     "tables": [
       {

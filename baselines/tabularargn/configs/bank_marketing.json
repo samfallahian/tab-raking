@@ -4,7 +4,7 @@
   "seed": 17,
   "null_encoded_columns": [],
   "generator_config": {
-    "name": "tabjepa-baseline-bank_marketing",
+    "name": "tab-raking-baseline-bank_marketing",
     "random_state": 17,
     "tables": [
       {

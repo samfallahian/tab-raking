@@ -4,7 +4,7 @@
   "seed": 17,
   "null_encoded_columns": [],
   "generator_config": {
-    "name": "tabjepa-baseline-online_shoppers",
+    "name": "tab-raking-baseline-online_shoppers",
     "random_state": 17,
     "tables": [
       {

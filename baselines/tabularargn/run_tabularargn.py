@@ -3,7 +3,7 @@
     python -m baselines.tabularargn.run_tabularargn --dataset bank_marketing
     python -m baselines.tabularargn.run_tabularargn --dataset bank_marketing --stage sample
 
-Reads `baselines/tabularargn/configs/<dataset>.json`, generated from the TabJEPA
+Reads `baselines/tabularargn/configs/<dataset>.json`, generated from the Tab Raking
 metadata by `python -m baselines.make_inputs`. Writes:
 
     baselines/output/tabularargn/<dataset>.csv        synthetic rows
@@ -47,12 +47,12 @@ from pathlib import Path
 
 import pandas as pd
 
+from baselines import BASELINES_ROOT
 from baselines.common import postprocess
-from baselines.common.datasets import BASELINES_ROOT, load_dataset, verify_against_holdout
+from baselines.common.datasets import load_dataset
 
 CONFIG_DIR = Path(__file__).resolve().parent / "configs"
 OUTPUT_DIR = BASELINES_ROOT / "output" / "tabularargn"
-LOCAL_DIR = OUTPUT_DIR / "mostlyai_home"
 
 
 class _ExtraFieldWatcher(logging.Handler):
@@ -133,25 +133,24 @@ def _diagnose_local_mode() -> str:
     )
 
 
-def connect():
+def connect(local_dir: Path):
     from mostlyai.sdk import MostlyAI
     from mostlyai.sdk.client.exceptions import APIError
 
-    LOCAL_DIR.mkdir(parents=True, exist_ok=True)
+    local_dir.mkdir(parents=True, exist_ok=True)
     # local=True is explicit even though v6 defaults to LOCAL, so the intent survives
     # a future default change.
     try:
-        return MostlyAI(local=True, local_dir=str(LOCAL_DIR))
+        return MostlyAI(local=True, local_dir=str(local_dir))
     except APIError as error:
         if "LOCAL mode requires additional packages" not in str(error):
             raise
         raise SystemExit(str(error) + _diagnose_local_mode()) from error
 
 
-def train(dataset_name: str) -> str:
+def train(dataset_name: str, output_dir: Path = OUTPUT_DIR) -> str:
     dataset = load_dataset(dataset_name)
     config = load_config(dataset_name)
-    print(verify_against_holdout(dataset))
 
     frame = dataset.train_frame()
     generator_config = json.loads(json.dumps(config["generator_config"]))
@@ -174,7 +173,8 @@ def train(dataset_name: str) -> str:
     logging.getLogger().addHandler(watcher)
     logging.getLogger().setLevel(logging.WARNING)
 
-    mostly = connect()
+    local_dir = output_dir / "mostlyai_home"
+    mostly = connect(local_dir)
     print(
         f"[tabularargn] {dataset_name}: training on {len(frame):,} rows x "
         f"{len(frame.columns)} columns, "
@@ -191,8 +191,8 @@ def train(dataset_name: str) -> str:
             print(f"  {hit}")
         print("  Those settings did NOT take effect. Fix the names and retrain.\n")
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    export_dir = OUTPUT_DIR / "generators"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    export_dir = output_dir / "generators"
     export_dir.mkdir(parents=True, exist_ok=True)
     try:
         exported = generator.export_to_file(str(export_dir))
@@ -209,13 +209,13 @@ def train(dataset_name: str) -> str:
         "generator_config": config["generator_config"],
         "seed": dataset.seed,
         "train_seconds": round(elapsed, 1),
-        "local_dir": str(LOCAL_DIR),
+        "local_dir": str(local_dir),
         "exported_generator": str(exported) if exported else None,
         "ignored_config_keys": watcher.hits,
         # No null encoding: TabularARGN models nulls natively in every column type.
         "null_encoded_columns": [],
     }
-    (OUTPUT_DIR / f"{dataset_name}.run.json").write_text(
+    (output_dir / f"{dataset_name}.run.json").write_text(
         json.dumps(run, indent=2) + "\n", encoding="utf-8"
     )
     print(
@@ -225,10 +225,10 @@ def train(dataset_name: str) -> str:
     return str(generator.id)
 
 
-def sample(dataset_name: str, rows: int | None) -> Path:
+def sample(dataset_name: str, rows: int | None, output_dir: Path = OUTPUT_DIR) -> Path:
     dataset = load_dataset(dataset_name)
     config = load_config(dataset_name)
-    run_path = OUTPUT_DIR / f"{dataset_name}.run.json"
+    run_path = output_dir / f"{dataset_name}.run.json"
     if not run_path.is_file():
         raise SystemExit(f"No run record at {run_path}. Run --stage train first.")
     run = json.loads(run_path.read_text(encoding="utf-8"))
@@ -237,7 +237,8 @@ def sample(dataset_name: str, rows: int | None) -> Path:
         raise SystemExit(f"{run_path} has no generator_id; retrain.")
 
     count = rows or config["rows_to_generate"]
-    mostly = connect()
+    local_dir = output_dir / "mostlyai_home"
+    mostly = connect(local_dir)
     generator = mostly.generators.get(generator_id)
 
     print(f"[tabularargn] {dataset_name}: generating {count:,} rows")
@@ -252,7 +253,7 @@ def sample(dataset_name: str, rows: int | None) -> Path:
                     "name": "data",
                     "configuration": {
                         "sample_size": int(count),
-                        # Pure overhead: we score with TabJEPA's evaluator.
+                        # Pure overhead: we score with Tab Raking's evaluator.
                         "enable_data_report": False,
                     },
                 }
@@ -273,7 +274,7 @@ def sample(dataset_name: str, rows: int | None) -> Path:
     final, report = postprocess.finalize(
         raw, dataset.schema, reference=dataset.train_frame()
     )
-    output = OUTPUT_DIR / f"{dataset_name}.csv"
+    output = output_dir / f"{dataset_name}.csv"
     postprocess.write_csv(final, output)
 
     rare = _count_rare_tokens(final)
@@ -311,11 +312,11 @@ def _count_rare_tokens(frame: pd.DataFrame) -> dict[str, int]:
     return counts
 
 
-def evaluate(dataset_name: str) -> None:
+def evaluate(dataset_name: str, output_dir: Path = OUTPUT_DIR) -> None:
     import subprocess
     import sys
 
-    generated = OUTPUT_DIR / f"{dataset_name}.csv"
+    generated = output_dir / f"{dataset_name}.csv"
     if not generated.is_file():
         raise SystemExit(f"No generated CSV at {generated}. Run --stage sample first.")
     subprocess.run(
@@ -328,7 +329,7 @@ def evaluate(dataset_name: str) -> None:
             "--generated",
             str(generated),
             "--output",
-            str(OUTPUT_DIR / f"{dataset_name}.eval.json"),
+            str(output_dir / f"{dataset_name}.eval.json"),
         ],
         check=True,
     )
@@ -341,14 +342,16 @@ def main() -> None:
         "--stage", default="all", choices=("all", "train", "sample", "evaluate")
     )
     parser.add_argument("--rows", type=int, help="Override rows_to_generate")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR, help="Directory for models, samples, and reports")
     arguments = parser.parse_args()
+    output_dir = arguments.output_dir.expanduser().resolve()
 
     if arguments.stage in ("all", "train"):
-        train(arguments.dataset)
+        train(arguments.dataset, output_dir)
     if arguments.stage in ("all", "sample"):
-        sample(arguments.dataset, arguments.rows)
+        sample(arguments.dataset, arguments.rows, output_dir)
     if arguments.stage in ("all", "evaluate"):
-        evaluate(arguments.dataset)
+        evaluate(arguments.dataset, output_dir)
 
 
 if __name__ == "__main__":
