@@ -22,7 +22,6 @@ The eight recipes below were run with 5,000 generated rows per dataset, seed 17 
 | Adult | 0.9915 | 97.2% | 0.501 ± 0.006 | 0.553 | 3,256 |
 | Bank Marketing | 0.9860 | 87.2% | 0.501 ± 0.010 | 0.566 | 1,116 |
 | California Housing | 0.9775 | 87.1% | 0.485 ± 0.010 | 0.691 | 2,064 |
-| Claims | 0.9597 | 76.8% | 0.494 ± 0.036 | 0.511 | 279 |
 | Credit Card Fraud | 0.9897 | 42.3% | 0.503 ± 0.005 | 0.980 | 28,480 |
 | Heart Disease | 0.9386 | 62.4% | 0.533 ± 0.064 | 0.579 | 45 |
 | MAGIC Gamma | 0.9841 | 95.3% | 0.489 ± 0.014 | 0.589 | 1,902 |

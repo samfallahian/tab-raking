@@ -1,125 +1,49 @@
 # TabularARGN baseline (MOSTLY AI Synthetic Data SDK)
 
-> These are historical training notes for the original TabJEPA checkout. For this paper, follow the [saved-output instructions](../README.md). The commands below assume the [original environment](../TRAINING.md) and may overwrite archived files.
+Use the [benchmark guide](../README.md#verify-and-rescore-the-neural-baseline-exports) to reproduce the published comparison from saved exports. Run the training commands from the Tab Raking repository root.
 
 Autoregressive network over encoded columns with native missing-value support.
 
 - Upstream: <https://github.com/mostly-ai/mostlyai>
-- Verified against: **mostlyai 6.1.4** / **mostlyai-engine 2.7.0**. Every claim below
-  was read from those tags' source.
+- Training versions: **mostlyai 6.1.4** and **mostlyai-engine 2.7.0**.
 - Papers: TabularARGN, [arXiv:2501.12012](https://arxiv.org/abs/2501.12012); SDK,
   [arXiv:2508.00718](https://arxiv.org/abs/2508.00718).
 
-## 1. Install
+## 1. Install and run
 
-Needs its own environment, and note the Python cap — **3.11, 3.12 or 3.13 only**
-(`requires-python = ">=3.11,<3.14"`). This is the tightest constraint of the three
-baselines and is why they cannot share a venv with TabSyn (which wants 3.10).
+Follow the [TabularARGN environment and run commands](../README.md#train-fresh-neural-baselines).
+The Python 3.12 environment uses the SDK's `local` extra. Training and
+generation run locally with no account or API key.
 
-```bash
-python3.12 -m venv .venv-argn
-source .venv-argn/bin/activate
+Use compatible torch, torchvision, and torchaudio builds from the same index.
+If local-mode imports fail, these checks show the underlying dependency error and
+whether CUDA is available.
 
-pip install -U 'mostlyai[local]==6.1.4'
-pip install -e '.[dev]'          # from the repo root, for tabjepa
-```
-
-`local` is an **extra, not a package**: `mostlyai-sdk` and `mostlyai-local` do not
-exist on PyPI. Without the extra you get
-`APIError: LOCAL mode requires additional packages to be installed`.
-
-**That error does not actually mean the packages are missing.**
-`check_local_mode_available` wraps the local-mode import in a bare `except ImportError`,
-and `ModuleNotFoundError` subclasses `ImportError` — so a dependency that is installed
-but *broken* produces the identical message, and re-running the install fixes nothing.
-The import chain is `mostlyai.sdk._local.server` -> `mostlyai/engine/_language/lstm.py`
--> `from transformers import PreTrainedModel`, and transformers itself re-raises
-anything out of `transformers.modeling_utils` — including `RuntimeError` — as the
-opaque `Could not import module 'PreTrainedModel'`. The real culprit is almost always
-the torch stack. To see it:
-
-```bash
+```sh
 .venv-argn/bin/python -c 'import transformers.modeling_utils'
+.venv-argn/bin/python -c 'import torch, torchvision, torchaudio; print(torch.__version__, torchvision.__version__, torchaudio.__version__, torch.cuda.is_available())'
 ```
 
-The runner does this for you: `connect()` catches that `APIError` and prints which
-module actually failed, with the full cause chain, the interpreter path and the
-installed versions.
+For Linux CPU-only wheels, install the matching trio in the fresh ARGN environment
+before installing the SDK from the benchmark guide.
 
-Never run `-U` **without the version pin**. `mostlyai-engine` pins `torch>=2.13,<2.14`
-but `transformers>=5.5.3` with no upper bound, so `pip install -U 'mostlyai[local]'`
-upgrades the whole tree and can leave `torchvision`/`torchaudio` built against a
-different torch than the one it just resolved — exactly the `RuntimeError` case above.
-`-U` with `==6.1.4` (as in the install block) is fine. To repair a tree already broken
-this way, reinstall the torch trio as one resolution:
-
-```bash
-pip install --force-reinstall 'mostlyai[local]==6.1.4'
+```sh
+uv pip install --python .venv-argn/bin/python --index-url https://download.pytorch.org/whl/cpu \
+  'torch==2.13.0+cpu' 'torchvision==0.28.0+cpu' 'torchaudio==2.11.0+cpu'
 ```
 
-You do **not** need `mostlyai[local-gpu]`. The only difference between the two extras
-is `mostlyai-engine[gpu]`, whose contents are `bitsandbytes` and `vllm` — both only
-relevant to LLM fine-tuning, not to TabularARGN. Plain `mostlyai[local]` pulls
-`torch>=2.13,<2.14` and will use CUDA if a CUDA wheel is installed.
+Pass `--stage sample` to reuse a trained generator.
 
-**Install `torch`, `torchvision` and `torchaudio` in a single resolution, from a
-single index.** All three ship a compiled extension linked against a specific libtorch
-ABI, so a CPU torch next to a CUDA torchvision imports fine and then fails at first use
-with `RuntimeError: operator torchvision::nms does not exist` — which surfaces here as
-the bogus "additional packages" error, because `transformers.modeling_utils` imports
-torchvision. Note the trio is needed even though TabularARGN uses none of it.
-
-GPU (the default Linux wheels are CUDA-enabled):
-
-```bash
-pip uninstall -y torch torchvision torchaudio
-pip install 'torch>=2.13,<2.14' 'torchvision>=0.28,<0.29' 'torchaudio>=2.11,<2.12'
+```sh
+.venv-argn/bin/python -m baselines.tabularargn.run_tabularargn --dataset bank_marketing --stage sample \
+  --output-dir outputs/training/tabularargn
 ```
 
-CPU-only on Linux — pin **all three** to `+cpu`, and use `--index-url`, not
-`--extra-index-url`. The latter is additive: it leaves default PyPI in play, so
-torchvision silently resolves to a CUDA build and you get the mismatch above.
+Outputs are `<output-dir>/<dataset>.{csv,run.json,eval.json}`. The SDK
+stores its local state under `mostlyai_home/` and exports each trained generator
+to `generators/` within the same method directory.
 
-```bash
-pip uninstall -y torch torchvision torchaudio
-pip install torch==2.13.0+cpu torchvision==0.28.0+cpu torchaudio==2.11.0+cpu \
-    --index-url https://download.pytorch.org/whl/cpu
-pip install -U 'mostlyai[local]==6.1.4'
-```
-
-Verify the trio agrees before training:
-
-```bash
-.venv-argn/bin/python -c 'import torch, torchvision, torchaudio; \
-    print(torch.__version__, torchvision.__version__, torch.cuda.is_available()); \
-    import torchvision.ops; print(torchvision.ops.nms)'
-```
-
-Pin the version. 6.1.2, 6.1.3 and 6.1.4 all shipped within about ten hours of each
-other, so an unpinned install can move the API under you.
-
-## 2. Run
-
-Everything is local and offline — no account, no API key. In v6 there is no `api_key`
-parameter at all; a tutorial showing `MostlyAI(api_key=...)` is for v5 and raises
-`TypeError`.
-
-```bash
-python -m baselines.tabularargn.run_tabularargn --dataset bank_marketing
-python -m baselines.tabularargn.run_tabularargn --dataset bank_marketing --stage sample
-
-for d in adult california_housing bank_marketing heart_disease \
-         online_shoppers magic_gamma creditcard_fraud; do
-  python -m baselines.tabularargn.run_tabularargn --dataset "$d" || echo "FAILED: $d"
-done
-```
-
-Outputs: `baselines/output/tabularargn/<dataset>.{csv,run.json,eval.json}`. The SDK's
-own state (generators, logs) lives under
-`baselines/output/tabularargn/mostlyai_home/`, and each trained generator is also
-exported as a zip to `.../generators/`.
-
-## 3. What the configs contain
+## 2. What the configs contain
 
 `configs/<dataset>.json` holds a `generator_config` — a real `GeneratorConfig` payload
 minus the DataFrame, which the runner injects. Generated from `metadata/<dataset>.yaml`
@@ -127,7 +51,7 @@ by `python -m baselines.make_inputs`.
 
 Every column is declared explicitly with a `model_encoding_type`:
 
-| TabJEPA kind | `model_encoding_type` |
+| Schema kind | `model_encoding_type` |
 |---|---|
 | `continuous`, `count` | `TABULAR_NUMERIC_AUTO` |
 | `categorical`, `boolean`, `ordinal` | `TABULAR_CATEGORICAL` |
@@ -149,8 +73,8 @@ LSTM alongside TabularARGN and changes what is being benchmarked.
 | `max_training_time` | `180` min (480 creditcard, 30 heart) | The vendor default is **14400 minutes — ten days**, which is no bound at all for an unattended run. |
 | `value_protection` | **`false`** | See below. The one setting that must not stay at its default. |
 | `enable_flexible_generation` | `true` | Vendor default, kept. `false` is documented to raise accuracy (fixed rather than permuted column order) and disables only seeding/imputation/rebalancing, which this benchmark does not use — a reasonable ablation, but the default is the more defensible headline number. |
-| `enable_model_report` | `false` | Pure overhead; we score with TabJEPA's evaluator. |
-| `random_state` | `17` | Matches the TabJEPA seed. |
+| `enable_model_report` | `false` | Pure overhead; we score with Tab Raking's evaluator. |
+| `random_state` | `17` | Matches the benchmark split seed. |
 
 ### Why `value_protection: false` is not optional here
 
@@ -173,7 +97,7 @@ If you ever need protection on, set `rare_category_replacement_method: "SAMPLE"`
 rare values are replaced by draws from real categories rather than a sentinel string.
 The runner checks the generated output for `_RARE_` and warns loudly if it appears.
 
-## 4. Missing values — no deviation
+## 3. Missing values — no deviation
 
 This is the only baseline that needs no workaround. Every tabular encoder computes a
 `has_nan` statistic during analysis and adds a dedicated null token when needed:
@@ -189,7 +113,7 @@ indicator columns. CTGAN and TabSyn both need the encoding in
 `baselines/common/nulls.py`; deliberately not applying it here would otherwise remove
 a capability this model actually has.
 
-## 5. Things that will surprise you
+## 4. SDK behavior
 
 - **Unknown config keys are ignored, not rejected.** `CustomBaseModel.__warn_extra_fields__`
   emits a `logging.warning` and drops them, so `max_epoch` instead of `max_epochs`
@@ -209,8 +133,7 @@ a capability this model actually has.
   `baselines/common/postprocess.py` normalises them against the training frame before
   writing.
 
-## 6. Evaluation
+## 5. Evaluation
 
-`--stage evaluate` calls `baselines/common/evaluate.py`, which uses
-`tabjepa.evaluation.evaluate_data` against `artifacts/<dataset>/holdout.csv` — the
-same reference rows, metric code and seed as a TabJEPA run.
+`--stage evaluate` runs the Tab Raking evaluator against the holdout from the dataset recipe. Use the [matched benchmark protocol](../README.md#verify-and-rescore-the-neural-baseline-exports)
+for the published 5,000-row comparison.
