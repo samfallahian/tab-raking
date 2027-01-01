@@ -1,0 +1,2 @@
+dataset,method,report_sha256,fit_rows,test_rows,sample_rows,split_seed,evaluation_seed,retention,pairs,boosted_auc,reported_validity,violations,utility_metric,utility,real_fit_utility
+online_shoppers,tabularargn,1efec45d1b0441ca4a7b28321b59266ba2a664612704c9ca18efe20fa46c14e6,9864,1233,5000,17,17,0.6462191218190408,35,0.7463636847994034,0.9968,16,balanced_accuracy,0.7767181517621168,0.790676407633327
