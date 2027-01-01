@@ -17,17 +17,6 @@ tabraking-evaluate --generated outputs/stations.csv --output outputs/stations.ev
 
 The example uses fictional station measurements. Generation writes the synthetic CSV and a `stations.run.json` manifest that records the split, sampler settings, and fingerprints. Evaluation uses the manifest to verify the sample and reconstruct the holdout. Keep the source CSV, metadata, recipe, and manifest available if you want to reevaluate the sample. If you move the recipe, supply its new location with `--config`.
 
-## Reproduce the paper
-
-From the repository root, use the installed package environment to rebuild the paper tables from the saved aggregate scores. If you have the archived neural exports, the second command verifies their contents without loading model checkpoints or training anything.
-
-~~~sh
-python paper/experiments/make_tables.py
-python paper/experiments/external.py verify
-~~~
-
-The [baseline guide](baselines/README.md) explains the saved files. The [experiment guide](paper/experiments/README.md) includes optional rescoring and a protocol for other synthesizers. To rebuild the two PDFs and source archives, follow the [paper build instructions](paper/README.md).
-
 ## Use your data
 
 1. Define column types, missing-value rules, and constraints in a [metadata file](docs/configuration.md#metadata).
