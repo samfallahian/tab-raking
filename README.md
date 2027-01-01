@@ -2,6 +2,8 @@
 
 Generate synthetic rows from a CSV and a dataset schema. Tab Raking fits empirical frequency tables on CPU without neural training, calibrates draws to selected pairwise relationships, and evaluates the output against a held-out split. It supports mixed numeric, categorical, and date columns, structural missingness, and row-level constraints.
 
+Read the preprint on arXiv, [*Reducing Count Error in Synthetic Tables with Raking and Coupled Sampling*](https://arxiv.org/abs/2612.43994), or jump to the [citation](#citation).
+
 ## Quick start
 
 With Python 3.10 or newer, run from the repository root.
@@ -45,3 +47,20 @@ For lower sampling noise in multi-parent columns, set `balanced: true` under `ra
 For direct use from Python, import `load_metadata`, `generate_raking`, and `evaluate_data` from `tabraking`. The [Python example](docs/evaluation.md#python) shows how to keep fitting and evaluation rows disjoint.
 
 Run the test suite with `python -m pip install -e '.[dev]'` followed by `python -m pytest`.
+
+## Citation
+
+If you use Tab Raking or its code in your research, please cite the [arXiv preprint](https://arxiv.org/abs/2612.43994).
+
+```bibtex
+@misc{fallahian2026tabraking,
+  author        = {Fallahian, Hesam},
+  title         = {Reducing Count Error in Synthetic Tables with Raking and Coupled Sampling},
+  year          = {2026},
+  eprint        = {2612.43994},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  doi           = {10.48550/arXiv.2612.43994},
+  url           = {https://arxiv.org/abs/2612.43994}
+}
+```
