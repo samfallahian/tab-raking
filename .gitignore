@@ -9,6 +9,7 @@ __pycache__/
 .coverage
 /build/
 /dist/
+/data/claims.csv
 /data/creditcard_fraud_detection.csv
 /outputs/
 paper/
